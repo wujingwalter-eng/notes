@@ -7,6 +7,7 @@
 <meta name="claude:search" content="A personal study-notes website styled like a handwritten notebook on ruled paper, with multi-colour ink and pencil-sketch diagrams, organized by course, chapter and lecture deck. Pick a lecture to read notes in Traditional Chinese with bilingual keyword tables and self-test questions. Includes full-text search and a per-lecture review tracker. Similar to a course wiki or revision notebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
 <style>
 :root{color-scheme:light;
 --paper:#fdfdfa;--rule:#c9d6ee;--black:#1d1d1f;--blue:#1f3fa6;--green:#17803a;--red:#d02b24;--pencil:#5a5a5a;--hl:#fff3a3;
@@ -143,11 +144,38 @@ nav.side details.term>details{margin-left:8px}
 .res small{color:var(--green)}
 .res mark{background:var(--hl);color:var(--red)}
 footer{max-width:1320px;margin:0 auto;padding:8px 16px 32px;text-align:center;color:#6b675f;font-size:15px}
+
+/* ---------- 深色模式 ---------- */
+html[data-theme=dark]{color-scheme:dark;
+--paper:#22252a;--rule:rgba(150,170,215,.16);--black:#ecebe6;--blue:#9fb8ff;--green:#7fd39a;--red:#ff8b7e;--pencil:#a7a7a7;--hl:rgba(240,205,80,.24);
+--cover:#101214;--line:#3a3d42}
+html[data-theme=dark] body{background:#15171a}
+html[data-theme=dark] header{box-shadow:0 2px 0 #000}
+html[data-theme=dark] main{background:
+radial-gradient(circle at 26px 16px,#15171a 7px,#4a4d52 8px,transparent 9px) 0 0/52px 32px repeat-y,
+linear-gradient(90deg,transparent 52px,rgba(255,120,110,.35) 52px,rgba(255,120,110,.35) 54px,transparent 54px),
+repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px),var(--paper);
+background-attachment:local;box-shadow:0 1px 0 #000,0 8px 24px rgba(0,0,0,.5)}
+html[data-theme=dark] .keys div,html[data-theme=dark] .card,html[data-theme=dark] .deck{background:rgba(255,255,255,.04)}
+html[data-theme=dark] .deck:hover{background:var(--hl)}
+html[data-theme=dark] button.pri{background:transparent}
+html[data-theme=dark] th,html[data-theme=dark] td{border-bottom-color:rgba(200,200,200,.22)}
+html[data-theme=dark] details.q p{background:linear-gradient(transparent 70%,rgba(127,211,154,.14) 70%)}
+html[data-theme=dark] footer{color:#8d8a83}
+html[data-theme=dark] .bar i{background:repeating-linear-gradient(-45deg,rgba(220,220,220,.5) 0 1.5px,transparent 1.5px 6px)}
+html[data-theme=dark] .bar.hot i{background:repeating-linear-gradient(-45deg,rgba(255,139,126,.7) 0 1.5px,transparent 1.5px 5px)}
+/* 鉛筆插圖：保留原本淺色版，整張反相成「黑板上的粉筆」，色相轉回來 */
+html[data-theme=dark] svg.sk,html[data-theme=dark] .hero svg{--paper:#fdfdfa;--black:#1d1d1f;--blue:#1f3fa6;--green:#17803a;--red:#d02b24;--pencil:#5a5a5a;--hl:#fff3a3;
+--sea:rgba(55,110,215,.14);--crust:rgba(90,90,90,.16);--magma:rgba(225,85,40,.30);--rock:rgba(40,40,40,.55);--rock2:rgba(255,255,255,.9);--smoke:rgba(60,60,60,.35);
+--mantle:rgba(220,150,70,.20);--slab:rgba(60,130,100,.22);--wedge:rgba(200,170,110,.25);
+filter:invert(.87) hue-rotate(180deg) saturate(1.3)}
+#theme{margin-left:8px;background:transparent;color:#f4f1ea;border-color:#5d666c;font-size:16px;padding:6px 12px}
+#theme:hover{background:#2c3236}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#">我的<span>複習筆記本</span></a><input id="q" type="search" placeholder="搜尋筆記，例如：蛇紋岩、adakite" aria-label="搜尋筆記"></header>
+<header><a class="brand" href="#">我的<span>複習筆記本</span></a><input id="q" type="search" placeholder="搜尋筆記，例如：蛇紋岩、adakite" aria-label="搜尋筆記"><button id="theme" type="button" aria-label="切換深色／淺色模式"></button></header>
 <div class="mobnav"><select id="msel" aria-label="選擇簡報"></select></div>
 <div class="wrap">
 <nav class="side" id="side" aria-label="課程目錄"><h4>課程 › 章節 › 簡報</h4></nav>
@@ -255,6 +283,12 @@ $('#q').addEventListener('input',e=>{clearTimeout(tmr);tmr=setTimeout(()=>search
 $('#msel').addEventListener('change',e=>{location.hash=e.target.value||'';if(!e.target.value)home()});
 window.addEventListener('hashchange',()=>{$('#q').value='';route()});
 
+
+const themeBtn=$('#theme');
+function setThemeLabel(){const d=document.documentElement.dataset.theme==='dark';themeBtn.textContent=d?'淺色模式':'深色模式';themeBtn.setAttribute('aria-pressed',d)}
+themeBtn.onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}setThemeLabel()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let t=null;try{t=localStorage.getItem('theme')}catch(_){}if(!t){document.documentElement.dataset.theme=e.matches?'dark':'light';setThemeLabel()}});
+setThemeLabel();
 fetch('data/catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{cat=j;if(!cat.terms)cat.terms=[{name:'',courses:cat.courses||[]}];cat.courses=[];for(const t of cat.terms)for(const c of t.courses){c.term=t;cat.courses.push(c)}flat();route()}).catch(()=>{$('#main').innerHTML='<p>目錄載入失敗，請重新整理。</p>'});
 }
 </script>
