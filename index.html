@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手寫複習筆記本</title>
+<meta name="claude:search" content="A personal study-notes website styled like a handwritten notebook on ruled paper, with multi-colour ink and pencil-sketch diagrams, organized by course, chapter and lecture deck. Pick a lecture to read notes in Traditional Chinese with bilingual keyword tables and self-test questions. Includes full-text search and a per-lecture review tracker. Similar to a course wiki or revision notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--paper:#fdfdfa;--rule:#c9d6ee;--black:#1d1d1f;--blue:#1f3fa6;--green:#17803a;--red:#d02b24;--pencil:#5a5a5a;--hl:#fff3a3;
+--cover:#3b4247;--line:#d9d9d4;
+--sea:rgba(55,110,215,.14);--crust:rgba(90,90,90,.16);--magma:rgba(225,85,40,.30);--rock:rgba(40,40,40,.55);--rock2:rgba(255,255,255,.9);--smoke:rgba(60,60,60,.35);
+--mantle:rgba(220,150,70,.20);--slab:rgba(60,130,100,.22);--wedge:rgba(200,170,110,.25);
+--ink:var(--blue);--mute:var(--green);--acc:var(--red);--bg:var(--paper);--panel:transparent}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#e9e6df;color:var(--blue);font:19px/32px "LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",cursive;overflow-x:clip}
+a{color:inherit}
+header{background:var(--cover);color:#f4f1ea;padding:12px max(4vw,16px);display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 2px 0 #2a2f33}
+header a.brand{font-weight:700;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+header a.brand span{background:#f2e6a8;color:#3b4247;padding:0 8px;border-radius:3px;transform:rotate(-2deg);display:inline-block}
+#q{flex:1 1 240px;max-width:420px;margin-left:auto;font:17px "LXGW WenKai TC",cursive;padding:8px 14px;border-radius:6px;border:1px solid #5d666c;background:#2c3236;color:#f4f1ea;min-height:44px}
+#q:focus{outline:2px solid #f2e6a8;outline-offset:1px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1320px;margin:0 auto;gap:0}
+nav.side{padding:24px 14px;position:sticky;top:68px;align-self:start;max-height:calc(100vh - 68px);overflow:auto;color:var(--black)}
+nav.side h4{margin:0 0 8px;font-size:15px;color:var(--green);font-weight:400}
+nav.side details{margin:0 0 4px}
+nav.side summary{cursor:pointer;font-weight:700;padding:4px;list-style:none}
+nav.side summary::before{content:"▸ ";color:var(--pencil)}
+nav.side details[open]>summary::before{content:"▾ "}
+nav.side .ch{margin-left:10px}
+nav.side .ch summary{font-weight:400}
+nav.side a.dk{display:flex;gap:8px;align-items:baseline;text-decoration:none;padding:6px 10px;margin:2px 0 2px 14px;min-height:44px;align-items:center;color:var(--blue);border-radius:4px}
+nav.side a.dk b{color:var(--red);flex:none}
+nav.side a.dk:hover{background:var(--hl)}
+nav.side a.dk.on{background:var(--hl);box-shadow:inset 3px 0 0 var(--red)}
+nav.side a.dk i{margin-left:auto;font-style:normal;font-size:15px;color:var(--green)}
+main{margin:20px 20px 60px 0;padding:32px max(3vw,16px) 64px 72px;max-width:940px;color:var(--blue);
+background:
+radial-gradient(circle at 26px 16px,#e9e6df 7px,#b9b5ac 8px,transparent 9px) 0 0/52px 32px repeat-y,
+linear-gradient(90deg,transparent 52px,rgba(208,43,36,.35) 52px,rgba(208,43,36,.35) 54px,transparent 54px),
+repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px),var(--paper);
+background-attachment:local;border-radius:4px 10px 10px 4px;box-shadow:0 1px 0 #d8d4ca,0 8px 24px rgba(0,0,0,.10)}
+.mobnav{display:none}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}nav.side{display:none}.mobnav{display:block;padding:10px 16px}.mobnav select{width:100%;font:17px "LXGW WenKai TC",cursive;padding:8px;min-height:44px;border-radius:6px;border:1px solid #bbb;background:var(--paper);color:var(--black)}main{margin:8px;padding:24px 14px 48px 58px}}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.15;margin:0 0 8px;font-weight:700;color:var(--black)}
+h2{font-size:27px;line-height:32px;margin:48px 0 16px;font-weight:700;color:var(--black);display:inline-block;border-bottom:2px solid var(--black);padding-bottom:2px}
+h3{font-size:20px;margin:0 0 4px;color:var(--black)}
+section>h2+*{margin-top:0}
+p,ul,ol{margin:0 0 16px}
+b,strong{color:var(--red);font-weight:700}
+.crumb{color:var(--green);font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0;color:var(--green);font-size:16px}
+button{font:17px "LXGW WenKai TC",cursive;min-height:44px;padding:6px 16px;border-radius:6px;border:1.5px solid var(--pencil);background:var(--paper);color:var(--black);cursor:pointer}
+button.pri{border-color:var(--red);color:var(--red);background:#fff}
+button:hover{background:var(--hl)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px dashed var(--red);outline-offset:2px}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px;margin-bottom:8px}
+.toc a{flex:none;font-size:16px;text-decoration:none;padding:0 12px;border:1.5px solid var(--pencil);border-radius:14px 10px 16px 9px;color:var(--black);background:var(--paper)}
+.toc a:hover{background:var(--hl)}
+html{scroll-padding-top:90px}
+.lead{font-size:20px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:16px 0}
+.keys div{padding:8px 14px;border:1.5px solid var(--pencil);border-radius:12px 6px 14px 8px;background:rgba(255,255,255,.6)}
+.keys b{display:block;font-size:16px}
+.keys span{color:var(--black)}
+.kw{color:var(--red);font-weight:700;background:linear-gradient(transparent 62%,var(--hl) 62%)}
+.pg{font-size:15px;color:var(--green);white-space:nowrap}
+.pg::before{content:"→ 講義 "}
+.note{font-size:17px;color:var(--green)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:12px 0 16px}
+.card{border:1.5px dashed var(--pencil);border-radius:14px 8px 16px 10px;padding:10px 16px;background:rgba(255,255,255,.55)}
+.card p,.card ul{margin:2px 0}
+.card ul{padding-left:20px}
+ol.steps{list-style:none;padding:0;margin:8px 0 16px}
+ol.steps li{position:relative;padding:4px 0 4px 26px}
+ol.steps li::before{content:"✎";position:absolute;left:0;color:var(--pencil)}
+.bars{margin:8px 0 16px;display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:17px}
+.bar i{display:block;height:16px;width:var(--w);border:1.5px solid var(--pencil);border-radius:3px 6px 4px 5px;background:repeating-linear-gradient(-45deg,rgba(80,80,80,.45) 0 1.5px,transparent 1.5px 6px)}
+.bar.hot i{border-color:var(--red);background:repeating-linear-gradient(-45deg,rgba(208,43,36,.6) 0 1.5px,transparent 1.5px 5px)}
+.bar em{font-style:normal;font-size:16px;color:var(--green);white-space:nowrap}
+.bar span{color:var(--black)}
+.seg{display:flex;margin:12px 0;text-align:center;font-size:16px;color:var(--black);line-height:1.3;border:1.5px solid var(--pencil);border-radius:6px}
+.seg div{width:var(--w);padding:6px 2px;border-right:1.5px solid var(--pencil)}
+.seg div:last-child{border:0}
+.seg div:nth-child(1){background:rgba(60,140,100,.18)}.seg div:nth-child(2){background:rgba(70,70,70,.14)}.seg div:nth-child(3){background:rgba(200,150,60,.2)}.seg div:nth-child(4){background:rgba(208,43,36,.18)}
+.eq{padding:6px 14px;margin:10px 0;overflow-x:auto;border-left:3px solid var(--black);color:var(--black)}
+.eq p{margin:0;white-space:nowrap}
+.eq small{color:var(--green);font-size:16px}
+.fig{margin:16px 0;overflow-x:auto}
+.fig svg{width:100%;min-width:520px;height:auto;display:block}
+.fig.sm svg{min-width:420px;max-width:640px}
+.fig figcaption{font-size:15px;color:var(--green)}
+svg text{font-family:"LXGW WenKai TC",cursive}
+svg .t{font-size:15px;font-weight:700;fill:var(--black)}
+svg .s{font-size:14px;fill:var(--blue)}
+svg .r{font-size:14px;fill:var(--red);font-weight:700}
+.sk path,.sk rect,.sk line,.sk ellipse,.sk circle,.sk polygon{stroke:var(--pencil);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;filter:url(#pencil)}
+.flow{fill:none!important;stroke-width:2.6!important;marker-end:url(#ar)}
+.cold{stroke:var(--blue)!important}.hotf{stroke:var(--red)!important}.wet{stroke:var(--blue)!important;stroke-width:2!important}
+.dash{stroke-dasharray:5 6;fill:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.5;margin:8px 0 16px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1.5px solid rgba(90,90,90,.35);vertical-align:top}
+th{color:var(--black);border-bottom:2px solid var(--pencil)}
+table.gloss td:first-child{color:var(--black);font-family:"Kalam","LXGW WenKai TC",cursive}
+table.gloss td:nth-child(2){color:var(--red)}
+table.gloss td:nth-child(3){color:var(--blue)}
+details.q{border-bottom:1.5px dashed var(--pencil);margin:4px 0}
+details.q summary{cursor:pointer;color:var(--black);padding:6px 0;min-height:44px}
+details.q summary::marker{content:"Q  ";color:var(--red)}
+details.q[open] summary::marker{content:"A  "}
+details.q p{margin:0 0 10px;color:var(--blue);background:linear-gradient(transparent 70%,rgba(23,128,58,.12) 70%)}
+.qbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.hero{margin:0 0 20px}
+.hero p{margin:0 0 8px;color:var(--green)}
+.hero svg{width:100%;height:auto;display:block}
+.hero svg a{cursor:pointer}
+.hero svg a:hover .hl{fill:rgba(255,243,163,.5)}
+.cont{margin:8px 0 0}
+.course{margin:24px 0}
+.course h2{margin:0 0 4px}
+.course .ch{color:var(--black);margin:12px 0 4px}
+.deck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;padding:8px 14px;border:1.5px solid var(--pencil);border-radius:14px 8px 16px 10px;margin:10px 0;background:rgba(255,255,255,.6)}
+.deck:hover{background:var(--hl)}
+.deck b{font-size:26px;color:var(--red)}
+.deck small{display:block;color:var(--green);font-size:15px;line-height:1.5}
+.deck .st{font-size:15px;color:var(--green);text-align:right;line-height:1.4}
+.deck .st.done{color:var(--red)}
+.en{font-size:16px;color:var(--green);font-weight:400}
+.howto{border:1.5px dashed var(--green);border-radius:10px;padding:8px 16px;margin-top:28px;font-size:17px;color:var(--green)}
+.howto b{color:var(--green)}
+.res a{display:block;text-decoration:none;padding:6px 12px;border-bottom:1.5px dashed var(--pencil)}
+.res a:hover{background:var(--hl)}
+.res small{color:var(--green)}
+.res mark{background:var(--hl);color:var(--red)}
+footer{max-width:1320px;margin:0 auto;padding:8px 16px 32px;text-align:center;color:#6b675f;font-size:15px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#">我的<span>複習筆記本</span></a><input id="q" type="search" placeholder="搜尋筆記，例如：蛇紋岩、adakite" aria-label="搜尋筆記"></header>
+<div class="mobnav"><select id="msel" aria-label="選擇簡報"></select></div>
+<div class="wrap">
+<nav class="side" id="side" aria-label="課程目錄"><h4>課程 › 章節 › 簡報</h4></nav>
+<main id="main"><p>載入中…</p></main>
+</div>
+<footer>手寫風格複習筆記・依課堂講義整理，僅供個人複習</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5a5a5a"/></marker></defs></svg>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat=null, decks=[], cache={}, pendingSec=null;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const rv=id=>store.get('rv:'+id)||{n:0,last:null};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+function flat(){decks=[];for(const c of cat.courses)for(const ch of c.chapters)for(const d of ch.decks)decks.push({...d,course:c,chapter:ch});}
+
+function side(cur){
+  const nav=$('#side');
+  nav.innerHTML='<h4>課程 › 章節 › 簡報</h4>'+cat.courses.map(c=>`<details open><summary>${esc(c.name)} <span class="en" style="font-weight:400">${esc(c.en)}</span></summary>${c.chapters.map(ch=>`<details class="ch" open><summary>${esc(ch.name)}</summary>${ch.decks.map(d=>{const r=rv(d.id);return `<a class="dk${d.id===cur?' on':''}" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)}</span><i>${r.n?'✓'+r.n:''}</i></a>`}).join('')}</details>`).join('')}</details>`).join('');
+  $('#msel').innerHTML='<option value="">首頁：所有課程</option>'+cat.courses.map(c=>c.chapters.map(ch=>`<optgroup label="${esc(c.name+' / '+ch.name)}">${ch.decks.map(d=>`<option value="${esc(d.id)}"${d.id===cur?' selected':''}>${esc(d.num+' '+d.name+' '+d.en)}</option>`).join('')}</optgroup>`).join('')).join('');
+}
+
+async function load(d){
+  if(cache[d.id])return cache[d.id];
+  const r=await fetch(d.file); if(!r.ok)throw new Error(r.status);
+  return cache[d.id]=await r.text();
+}
+
+const HERO=`<svg viewBox="0 0 900 300" role="img" aria-label="大洋岩石圈從洋脊到隱沒帶的鉛筆剖面圖，可點選進入 6.1 與 6.2"><g class="sk">
+<path d="M0 60 H900 V112 H0Z" fill="var(--sea)" stroke-dasharray="0"/>
+<path d="M0 300 V178 Q450 158 900 196 V300Z" fill="var(--mantle)"/>
+<path d="M0 118 Q120 88 200 94 Q280 88 400 118 L590 124 L640 150 L900 300 H780 L620 176 L400 140 Q200 130 0 142Z" fill="var(--slab)"/>
+<path d="M640 150 L700 112 L780 100 L900 96 V172 L780 212Z" fill="var(--crust)"/>
+<path d="M590 124 L640 150 L700 112 L650 108Z" fill="var(--wedge)"/>
+<path d="M770 100 L788 70 L806 100Z" fill="var(--rock)"/>
+<path d="M150 172 Q200 152 250 172 Q200 192 150 172Z" fill="var(--magma)"/>
+<path d="M195 94 L197 74 L203 74 L205 94Z" fill="var(--rock)"/>
+<path d="M200 74 C188 60 212 54 198 40 C214 50 210 62 203 74" fill="var(--smoke)"/>
+<path d="M788 70 C778 54 800 48 790 32" fill="none"/>
+<path d="M120 102 C130 140 170 152 188 162" class="flow cold"/><path d="M214 160 C216 130 206 112 202 98" class="flow hotf"/>
+<path d="M300 116 H520" class="flow cold" style="stroke-dasharray:6 6"/>
+<path d="M700 204 C730 182 760 152 786 104" class="flow hotf"/>
+<path d="M650 202 l18 -18 M680 228 l18 -18" class="flow wet"/>
+</g>
+<a href="#petrology-6-1" aria-label="6.1 熱液系統"><rect class="hl" x="60" y="6" width="300" height="200" rx="14" fill="transparent" stroke="#d02b24" stroke-width="1.5" stroke-dasharray="7 6"/><text x="76" y="30" class="t" style="font-size:19px">6.1 熱液系統 Hydrothermal</text><text x="76" y="196" class="s">洋脊：海水循環、黑煙囪、蛇紋岩化</text></a>
+<a href="#petrology-6-2" aria-label="6.2 島弧岩漿"><rect class="hl" x="560" y="6" width="334" height="282" rx="14" fill="transparent" stroke="#d02b24" stroke-width="1.5" stroke-dasharray="7 6"/><text x="576" y="30" class="t" style="font-size:19px">6.2 島弧岩漿 ARC</text><text x="626" y="276" class="s">隱沒板塊脫水 → 地函楔加水熔融</text></a>
+<text x="320" y="108" class="s">板塊帶著水移動</text><text x="20" y="84" class="s">海水</text><text x="20" y="250" class="s">軟流圈</text><text x="410" y="160" class="s">大洋岩石圈</text>
+</svg>`;
+
+function home(){
+  side(null);
+  const last=store.get('last');const ld=decks.find(d=>d.id===last);
+  $('#main').innerHTML=`<section class="hero"><h1>今天要複習哪一份？</h1><p>依 課程 › 章節 › 簡報 整理。點圖上的紅框或下方清單開始。</p>${HERO}${ld?`<div class="cont"><button class="pri" id="go-last">繼續上次：${esc(ld.num+' '+ld.name)}</button></div>`:''}</section>`+
+  cat.courses.map(c=>`<section class="course"><h2>${esc(c.name)} <span class="en" style="font-size:15px">${esc(c.en)}</span></h2>${c.chapters.map(ch=>`<div class="ch">${esc(ch.name)}・${esc(ch.en)}</div>${ch.decks.map(d=>{const r=rv(d.id);return `<a class="deck" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)} ${esc(d.en)}<small>${esc(d.tags.join('・'))}</small></span><span class="st${r.n?' done':''}">${r.n?`複習 ${r.n} 次<br>${esc(r.last)}`:'尚未複習'}</span></a>`}).join('')}`).join('')}</section>`).join('')+
+  `<div class="howto"><b>之後怎麼新增？</b> 把新的講義 PDF 丟進專案，跟 Claude 說「幫我做 X.X 的筆記並加到網站」，就會出現在對應的課程與章節底下。複習次數只存在這個瀏覽器。</div>`;
+  const b=$('#go-last'); if(b) b.onclick=()=>location.hash=ld.id;
+  document.title='手寫複習筆記本';
+}
+
+async function deck(d){
+  side(d.id); store.set('last',d.id);
+  $('#main').innerHTML='<p>載入筆記中…</p>';
+  let html; try{html=await load(d)}catch(e){$('#main').innerHTML='<p>這份筆記載入失敗，請重新整理。</p>';return}
+  const r=rv(d.id);
+  $('#main').innerHTML=`<div class="crumb">${esc(d.course.name)} › ${esc(d.chapter.name)}</div><h1>${esc(d.num)} ${esc(d.name)} <span style="color:var(--mute);font-weight:500">${esc(d.en)}</span></h1><div class="meta"><span>講義 ${esc(d.pages)} 頁・建立 ${esc(d.added)}</span><span id="rvs">${r.n?`已複習 ${r.n} 次，上次 ${esc(r.last)}`:'尚未複習'}</span><button id="mark" class="pri">今天複習完了</button></div><nav class="toc" id="toc" aria-label="本頁段落"></nav><article id="art">${html}</article>`;
+  $('#toc').innerHTML=[...document.querySelectorAll('#art section')].map(s=>`<a href="#${esc(d.id)}" data-sec="${esc(s.id)}">${esc(s.querySelector('h2').textContent)}</a>`).join('');
+  $('#toc').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.sec)?.scrollIntoView()};
+  $('#mark').onclick=()=>{const x=rv(d.id);const t=today();if(x.last!==t){x.n++;x.last=t;store.set('rv:'+d.id,x)}$('#rvs').textContent=`已複習 ${x.n} 次，上次 ${x.last}`;side(d.id)};
+  const q=$('#art #s-quiz');
+  if(q){const bar=document.createElement('div');bar.className='qbar';bar.innerHTML='<button id="qa">全部展開答案</button><button id="qc">全部收起</button>';q.querySelector('h2').after(bar);
+    $('#qa').onclick=()=>q.querySelectorAll('details').forEach(x=>x.open=true);$('#qc').onclick=()=>q.querySelectorAll('details').forEach(x=>x.open=false);}
+  document.title=d.num+' '+d.name+'｜複習筆記';
+  if(pendingSec){const el=document.getElementById(pendingSec);pendingSec=null;if(el){el.scrollIntoView();el.style.outline='2px solid var(--acc2)';setTimeout(()=>el.style.outline='',1600)}}else window.scrollTo(0,0);
+}
+
+let idx=null;
+async function buildIndex(){
+  if(idx)return idx; idx=[];
+  for(const d of decks){let h;try{h=await load(d)}catch(e){continue}
+    const tmp=document.createElement('div');tmp.innerHTML=h;
+    for(const s of tmp.querySelectorAll('section')){idx.push({d,sec:s.id,title:s.querySelector('h2')?.textContent||'',text:s.textContent.replace(/\s+/g,' ')})}}
+  return idx;
+}
+async function search(term){
+  term=term.trim(); if(!term){route();return}
+  const all=await buildIndex(); const t=term.toLowerCase();
+  const hits=all.filter(x=>x.text.toLowerCase().includes(t));
+  side(null);
+  $('#main').innerHTML=`<h1>搜尋「${esc(term)}」</h1><p class="note">${hits.length} 個段落符合</p><div class="res">${hits.map((h,i)=>{const p=h.text.toLowerCase().indexOf(t);const a=Math.max(0,p-40);const snip=h.text.slice(a,p)+'\u0000'+h.text.slice(p,p+term.length)+'\u0001'+h.text.slice(p+term.length,p+term.length+60);return `<a href="#${esc(h.d.id)}" data-i="${i}"><small>${esc(h.d.course.name)} › ${esc(h.d.num+' '+h.d.name)}</small><br><b>${esc(h.title)}</b><br><small>…${esc(snip).replace('\u0000','<mark>').replace('\u0001','</mark>')}…</small></a>`}).join('')}</div>`;
+  $('#main .res').onclick=e=>{const a=e.target.closest('a');if(!a)return;pendingSec=hits[a.dataset.i].sec;if(location.hash==='#'+hits[a.dataset.i].d.id){e.preventDefault();route()}};
+}
+
+function route(){
+  const id=location.hash.slice(1); const d=decks.find(x=>x.id===id);
+  if(d)deck(d); else home();
+}
+
+let tmr;
+$('#q').addEventListener('input',e=>{clearTimeout(tmr);tmr=setTimeout(()=>search(e.target.value),250)});
+$('#msel').addEventListener('change',e=>{location.hash=e.target.value||'';if(!e.target.value)home()});
+window.addEventListener('hashchange',()=>{$('#q').value='';route()});
+
+fetch('data/catalog.json').then(r=>r.json()).then(j=>{cat=j;flat();route()}).catch(()=>{$('#main').innerHTML='<p>目錄載入失敗，請重新整理。</p>'});
+}
+</script>
+</body>
+</html>

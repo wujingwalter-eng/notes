@@ -1,0 +1,38 @@
+{
+  "courses": [
+    {
+      "id": "petrology",
+      "name": "地球物質",
+      "en": "Petrology",
+      "chapters": [
+        {
+          "id": "ch6",
+          "name": "第 6 章 火成岩",
+          "en": "Igneous rocks",
+          "decks": [
+            {
+              "id": "petrology-6-1",
+              "num": "6.1",
+              "name": "熱液系統",
+              "en": "Hydrothermal",
+              "file": "notes/petrology/6-1.html",
+              "pages": 46,
+              "added": "2026-12-14",
+              "tags": ["熱液循環", "VMS", "化學合成", "蛇紋岩化", "Lost City", "玉里帶", "異剝鈣榴岩"]
+            },
+            {
+              "id": "petrology-6-2",
+              "num": "6.2",
+              "name": "島弧岩漿",
+              "en": "ARC",
+              "file": "notes/petrology/6-2.html",
+              "pages": 43,
+              "added": "2026-12-14",
+              "tags": ["隱沒帶", "弧溝系統", "加水熔融", "鈣鹼性", "安山岩", "埃達克岩", "擴散計時"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
