@@ -6,8 +6,48 @@
       "en": "Petrology",
       "chapters": [
         {
+          "id": "lec",
+          "name": "上課講義（礦物學）",
+          "en": "Mineralogy",
+          "decks": [
+            {
+              "id": "earth-04",
+              "num": "04",
+              "name": "基礎結晶構造",
+              "en": "Crystal structure basics",
+              "file": "notes/earth/04.html",
+              "pages": 54,
+              "added": "2026-12-14",
+              "tags": [
+                "配位數",
+                "半徑比",
+                "鮑林規則",
+                "化學鍵",
+                "固溶體",
+                "最密堆積"
+              ]
+            },
+            {
+              "id": "earth-11",
+              "num": "11",
+              "name": "沉積岩造岩礦物與物質",
+              "en": "Sedimentary minerals",
+              "file": "notes/earth/11.html",
+              "pages": 42,
+              "added": "2026-12-14",
+              "tags": [
+                "風化穩定度",
+                "碳酸鹽",
+                "蒸發岩",
+                "石膏脫水",
+                "土壤"
+              ]
+            }
+          ]
+        },
+        {
           "id": "ch6",
-          "name": "第 6 章 火成岩",
+          "name": "期末講義：岩石學 Petrol 6 火成岩",
           "en": "Igneous rocks",
           "decks": [
             {
@@ -18,7 +58,15 @@
               "file": "notes/petrology/6-1.html",
               "pages": 46,
               "added": "2026-12-14",
-              "tags": ["熱液循環", "VMS", "化學合成", "蛇紋岩化", "Lost City", "玉里帶", "異剝鈣榴岩"]
+              "tags": [
+                "熱液循環",
+                "VMS",
+                "化學合成",
+                "蛇紋岩化",
+                "Lost City",
+                "玉里帶",
+                "異剝鈣榴岩"
+              ]
             },
             {
               "id": "petrology-6-2",
@@ -28,7 +76,39 @@
               "file": "notes/petrology/6-2.html",
               "pages": 43,
               "added": "2026-12-14",
-              "tags": ["隱沒帶", "弧溝系統", "加水熔融", "鈣鹼性", "安山岩", "埃達克岩", "擴散計時"]
+              "tags": [
+                "隱沒帶",
+                "弧溝系統",
+                "加水熔融",
+                "鈣鹼性",
+                "安山岩",
+                "埃達克岩",
+                "擴散計時"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lab",
+          "name": "實習：岩石學",
+          "en": "Lab",
+          "decks": [
+            {
+              "id": "lab-l1",
+              "num": "L1",
+              "name": "偏光顯微鏡與礦物光學性質",
+              "en": "Polarizing microscope",
+              "file": "notes/earth/lab-l1.html",
+              "pages": 44,
+              "added": "2026-12-14",
+              "tags": [
+                "PPL",
+                "XPL",
+                "浮影",
+                "干涉色",
+                "消光",
+                "雙折射率"
+              ]
             }
           ]
         }

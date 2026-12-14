@@ -12,3 +12,8 @@
 3. 用 publish_files 以 patch 模式重新發布新檔與 catalog.json 到同一個 artifact slug
 
 可用樣式：`.lead` `.keys` `.kw` `.two>.card` `ol.steps(.compact)` `.bars>.bar(.hot)` 搭配 `--w` 百分比、`.seg` `.eq` `.fig>svg` `table.stack` `table.gloss` `.note`
+
+## 公開網站
+- GitHub repo：wujingwalter-eng/notes（原名 `-`，已改名），GitHub Pages 由 main 分支根目錄發布
+- 網址：https://wujingwalter-eng.github.io/notes/
+- 更新流程：改完這個資料夾後，同步複製到 repo 並推上 main；也可同步更新 Claude artifact（slug 40ff437b-f011-4abf-b6c4-855ebc4de96f）
