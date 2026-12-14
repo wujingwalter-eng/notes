@@ -1,187 +1,315 @@
 {
-  "courses": [
+  "terms": [
     {
-      "id": "petrology",
-      "name": "地球物質",
-      "en": "Petrology",
-      "chapters": [
+      "id": "y2-1",
+      "name": "大二上",
+      "en": "Year 2 · Fall",
+      "courses": [
         {
-          "id": "lec",
-          "name": "上課講義（礦物學）",
-          "en": "Mineralogy",
-          "decks": [
+          "id": "petrology",
+          "name": "地球物質",
+          "en": "Petrology",
+          "chapters": [
             {
-              "id": "earth-04",
-              "num": "04",
-              "name": "基礎結晶構造",
-              "en": "Crystal structure basics",
-              "file": "notes/earth/04.html",
-              "pages": 54,
-              "added": "2026-12-14",
-              "tags": [
-                "配位數",
-                "半徑比",
-                "鮑林規則",
-                "化學鍵",
-                "固溶體",
-                "最密堆積"
+              "id": "lec",
+              "name": "上課講義（礦物學）",
+              "en": "Mineralogy",
+              "decks": [
+                {
+                  "id": "earth-04",
+                  "num": "04",
+                  "name": "基礎結晶構造",
+                  "en": "Crystal structure basics",
+                  "file": "notes/earth/04.html",
+                  "pages": 54,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "配位數",
+                    "半徑比",
+                    "鮑林規則",
+                    "化學鍵",
+                    "固溶體",
+                    "最密堆積"
+                  ]
+                },
+                {
+                  "id": "earth-11",
+                  "num": "11",
+                  "name": "沉積岩造岩礦物與物質",
+                  "en": "Sedimentary minerals",
+                  "file": "notes/earth/11.html",
+                  "pages": 42,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "風化穩定度",
+                    "碳酸鹽",
+                    "蒸發岩",
+                    "石膏脫水",
+                    "土壤"
+                  ]
+                }
               ]
             },
             {
-              "id": "earth-11",
-              "num": "11",
-              "name": "沉積岩造岩礦物與物質",
-              "en": "Sedimentary minerals",
-              "file": "notes/earth/11.html",
-              "pages": 42,
-              "added": "2026-12-14",
-              "tags": [
-                "風化穩定度",
-                "碳酸鹽",
-                "蒸發岩",
-                "石膏脫水",
-                "土壤"
+              "id": "ch6",
+              "name": "期末講義：岩石學 Petrol 火成岩",
+              "en": "Igneous rocks",
+              "decks": [
+                {
+                  "id": "petrology-1",
+                  "num": "1",
+                  "name": "岩漿形成與演化",
+                  "en": "Magma Genesis & Evolution",
+                  "file": "notes/petrology/1.html",
+                  "pages": 90,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "部分熔融",
+                    "減壓",
+                    "加水",
+                    "黏度",
+                    "分離結晶",
+                    "AFC",
+                    "揮發分"
+                  ]
+                },
+                {
+                  "id": "petrology-3",
+                  "num": "3",
+                  "name": "火成岩基本分類",
+                  "en": "Classification of Igneous Rocks",
+                  "file": "notes/petrology/3.html",
+                  "pages": 47,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "IUGS",
+                    "QAPF",
+                    "TAS",
+                    "超基性岩",
+                    "CIPW norm",
+                    "黑曜岩",
+                    "玻隕石",
+                    "火山碎屑"
+                  ]
+                },
+                {
+                  "id": "petrology-4",
+                  "num": "4",
+                  "name": "中洋脊 MOR",
+                  "en": "Mid-Ocean Ridges",
+                  "file": "notes/petrology/4.html",
+                  "pages": 75,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "MORB",
+                    "擴張速率",
+                    "蛇綠岩",
+                    "席狀岩脈",
+                    "斜長花岡岩",
+                    "方輝橄欖岩",
+                    "Moho"
+                  ]
+                },
+                {
+                  "id": "petrology-5",
+                  "num": "5",
+                  "name": "板內火成作用",
+                  "en": "Within Plate",
+                  "file": "notes/petrology/5.html",
+                  "pages": 55,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "OIB",
+                    "地函柱",
+                    "LIP",
+                    "洪流玄武岩",
+                    "柱狀節理",
+                    "大滅絕",
+                    "鹼性岩",
+                    "碳酸岩"
+                  ]
+                },
+                {
+                  "id": "petrology-6-1",
+                  "num": "6.1",
+                  "name": "熱液系統",
+                  "en": "Hydrothermal",
+                  "file": "notes/petrology/6-1.html",
+                  "pages": 46,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "熱液循環",
+                    "VMS",
+                    "化學合成",
+                    "蛇紋岩化",
+                    "Lost City",
+                    "玉里帶",
+                    "異剝鈣榴岩"
+                  ]
+                },
+                {
+                  "id": "petrology-6-2",
+                  "num": "6.2",
+                  "name": "島弧岩漿",
+                  "en": "ARC",
+                  "file": "notes/petrology/6-2.html",
+                  "pages": 43,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "隱沒帶",
+                    "弧溝系統",
+                    "加水熔融",
+                    "鈣鹼性",
+                    "安山岩",
+                    "埃達克岩",
+                    "擴散計時"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lab",
+              "name": "實習：岩石學",
+              "en": "Lab",
+              "decks": [
+                {
+                  "id": "lab-l1",
+                  "num": "L1",
+                  "name": "偏光顯微鏡與礦物光學性質",
+                  "en": "Polarizing microscope",
+                  "file": "notes/earth/lab-l1.html",
+                  "pages": 44,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "PPL",
+                    "XPL",
+                    "浮影",
+                    "干涉色",
+                    "消光",
+                    "雙折射率"
+                  ]
+                }
               ]
             }
           ]
         },
         {
-          "id": "ch6",
-          "name": "期末講義：岩石學 Petrol 火成岩",
-          "en": "Igneous rocks",
-          "decks": [
+          "id": "ocean",
+          "name": "海洋科學概論",
+          "en": "Introduction to Marine Science",
+          "chapters": [
             {
-              "id": "petrology-1",
-              "num": "1",
-              "name": "岩漿形成與演化",
-              "en": "Magma Genesis & Evolution",
-              "file": "notes/petrology/1.html",
-              "pages": 90,
-              "added": "2026-12-14",
-              "tags": [
-                "部分熔融",
-                "減壓",
-                "加水",
-                "黏度",
-                "分離結晶",
-                "AFC",
-                "揮發分"
+              "id": "bio",
+              "name": "生物篇",
+              "en": "Marine Biology",
+              "decks": [
+                {
+                  "id": "ocean-bio-1",
+                  "num": "B1",
+                  "name": "海洋生態環境與生產力",
+                  "en": "Marine Environment",
+                  "file": "notes/ocean/bio-1.html",
+                  "pages": 65,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "雷諾數",
+                    "溫度",
+                    "滲透壓",
+                    "光",
+                    "水壓",
+                    "TMAO",
+                    "基礎生產力",
+                    "Redfield",
+                    "生物幫浦"
+                  ]
+                },
+                {
+                  "id": "ocean-bio-2",
+                  "num": "B2",
+                  "name": "海洋生物多樣性",
+                  "en": "Marine Biodiversity",
+                  "file": "notes/ocean/bio-2.html",
+                  "pages": 76,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "細菌古菌",
+                    "矽藻",
+                    "雙鞭毛藻",
+                    "海藻",
+                    "紅樹林",
+                    "無脊椎動物",
+                    "鯨豚",
+                    "大滅絕",
+                    "保育"
+                  ]
+                }
               ]
             },
             {
-              "id": "petrology-3",
-              "num": "3",
-              "name": "火成岩基本分類",
-              "en": "Classification of Igneous Rocks",
-              "file": "notes/petrology/3.html",
-              "pages": 47,
-              "added": "2026-12-14",
-              "tags": [
-                "IUGS",
-                "QAPF",
-                "TAS",
-                "超基性岩",
-                "CIPW norm",
-                "黑曜岩",
-                "玻隕石",
-                "火山碎屑"
-              ]
-            },
-            {
-              "id": "petrology-4",
-              "num": "4",
-              "name": "中洋脊 MOR",
-              "en": "Mid-Ocean Ridges",
-              "file": "notes/petrology/4.html",
-              "pages": 75,
-              "added": "2026-12-14",
-              "tags": [
-                "MORB",
-                "擴張速率",
-                "蛇綠岩",
-                "席狀岩脈",
-                "斜長花岡岩",
-                "方輝橄欖岩",
-                "Moho"
-              ]
-            },
-            {
-              "id": "petrology-5",
-              "num": "5",
-              "name": "板內火成作用",
-              "en": "Within Plate",
-              "file": "notes/petrology/5.html",
-              "pages": 55,
-              "added": "2026-12-14",
-              "tags": [
-                "OIB",
-                "地函柱",
-                "LIP",
-                "洪流玄武岩",
-                "柱狀節理",
-                "大滅絕",
-                "鹼性岩",
-                "碳酸岩"
-              ]
-            },
-            {
-              "id": "petrology-6-1",
-              "num": "6.1",
-              "name": "熱液系統",
-              "en": "Hydrothermal",
-              "file": "notes/petrology/6-1.html",
-              "pages": 46,
-              "added": "2026-12-14",
-              "tags": [
-                "熱液循環",
-                "VMS",
-                "化學合成",
-                "蛇紋岩化",
-                "Lost City",
-                "玉里帶",
-                "異剝鈣榴岩"
-              ]
-            },
-            {
-              "id": "petrology-6-2",
-              "num": "6.2",
-              "name": "島弧岩漿",
-              "en": "ARC",
-              "file": "notes/petrology/6-2.html",
-              "pages": 43,
-              "added": "2026-12-14",
-              "tags": [
-                "隱沒帶",
-                "弧溝系統",
-                "加水熔融",
-                "鈣鹼性",
-                "安山岩",
-                "埃達克岩",
-                "擴散計時"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "lab",
-          "name": "實習：岩石學",
-          "en": "Lab",
-          "decks": [
-            {
-              "id": "lab-l1",
-              "num": "L1",
-              "name": "偏光顯微鏡與礦物光學性質",
-              "en": "Polarizing microscope",
-              "file": "notes/earth/lab-l1.html",
-              "pages": 44,
-              "added": "2026-12-14",
-              "tags": [
-                "PPL",
-                "XPL",
-                "浮影",
-                "干涉色",
-                "消光",
-                "雙折射率"
+              "id": "chem",
+              "name": "化學篇",
+              "en": "Chemical Oceanography",
+              "decks": [
+                {
+                  "id": "ocean-chem-1",
+                  "num": "C1",
+                  "name": "海水的成份與物質來源",
+                  "en": "Seawater composition & sources",
+                  "file": "notes/ocean/chem-1.html",
+                  "pages": 42,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "採水",
+                    "鹽度",
+                    "氯度",
+                    "導電度",
+                    "標準海水",
+                    "定比定律",
+                    "溶氧",
+                    "AOU",
+                    "熱液",
+                    "地下水"
+                  ]
+                },
+                {
+                  "id": "ocean-chem-2",
+                  "num": "C2",
+                  "name": "元素分布與循環",
+                  "en": "Element distribution & cycles",
+                  "file": "notes/ocean/chem-2.html",
+                  "pages": 43,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "營養鹽",
+                    "Redfield",
+                    "HNLC",
+                    "鐵假說",
+                    "滯留時間",
+                    "守恆型",
+                    "營養鹽型",
+                    "移除型",
+                    "海雪"
+                  ]
+                },
+                {
+                  "id": "ocean-chem-3",
+                  "num": "C3",
+                  "name": "汙染與酸化",
+                  "en": "Pollution & acidification",
+                  "file": "notes/ocean/chem-3.html",
+                  "pages": 42,
+                  "added": "2026-12-14",
+                  "tags": [
+                    "海洋酸化",
+                    "CO2",
+                    "優養化",
+                    "死亡絕境",
+                    "核汙染",
+                    "塑膠微粒",
+                    "奈米銀",
+                    "藥物"
+                  ]
+                }
               ]
             }
           ]
