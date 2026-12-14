@@ -166,10 +166,14 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 
 function flat(){decks=[];for(const c of cat.courses)for(const ch of c.chapters)for(const d of ch.decks)decks.push({...d,course:c,chapter:ch});}
 
+const navClosed=()=>new Set(store.get('navClosed')||[]);
 function side(cur){
-  const nav=$('#side');
-  const cTree=c=>`<details open><summary>${esc(c.name)} <span class="en" style="font-weight:400">${esc(c.en)}</span></summary>${c.chapters.map(ch=>`<details class="ch" open><summary>${esc(ch.name)}</summary>${ch.decks.map(d=>{const r=rv(d.id);return `<a class="dk${d.id===cur?' on':''}" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)}</span><i>${r.n?'✓'+r.n:''}</i></a>`}).join('')}</details>`).join('')}</details>`;
-  nav.innerHTML='<h4>學期 › 課程 › 章節 › 簡報</h4>'+cat.terms.map(t=>`<details class="term" open><summary>${esc(t.name)}</summary>${t.courses.map(cTree).join('')}</details>`).join('');
+  const nav=$('#side'); const shut=navClosed(); const top=nav.scrollTop;
+  const op=k=>`data-k="${esc(k)}"${shut.has(k)?'':' open'}`;
+  const cTree=c=>`<details ${op('c:'+c.id)}><summary>${esc(c.name)} <span class="en" style="font-weight:400">${esc(c.en)}</span></summary>${c.chapters.map(ch=>`<details class="ch" ${op('ch:'+c.id+'/'+ch.id)}><summary>${esc(ch.name)}</summary>${ch.decks.map(d=>{const r=rv(d.id);return `<a class="dk${d.id===cur?' on':''}" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)}</span><i>${r.n?'✓'+r.n:''}</i></a>`}).join('')}</details>`).join('')}</details>`;
+  nav.innerHTML='<h4>學期 › 課程 › 章節 › 簡報</h4>'+cat.terms.map(t=>`<details class="term" ${op('t:'+(t.id||t.name))}><summary>${esc(t.name)}</summary>${t.courses.map(cTree).join('')}</details>`).join('');
+  nav.scrollTop=top;
+  if(!nav.dataset.bound){nav.dataset.bound='1';nav.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const z=navClosed();e.target.open?z.delete(k):z.add(k);store.set('navClosed',[...z])},true);}
   $('#msel').innerHTML='<option value="">首頁：所有課程</option>'+cat.courses.map(c=>c.chapters.map(ch=>`<optgroup label="${esc((c.term?c.term.name+' / ':'')+c.name+' / '+ch.name)}">${ch.decks.map(d=>`<option value="${esc(d.id)}"${d.id===cur?' selected':''}>${esc(d.num+' '+d.name+' '+d.en)}</option>`).join('')}</optgroup>`).join('')).join('');
 }
 
