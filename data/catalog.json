@@ -47,9 +47,83 @@
         },
         {
           "id": "ch6",
-          "name": "期末講義：岩石學 Petrol 6 火成岩",
+          "name": "期末講義：岩石學 Petrol 火成岩",
           "en": "Igneous rocks",
           "decks": [
+            {
+              "id": "petrology-1",
+              "num": "1",
+              "name": "岩漿形成與演化",
+              "en": "Magma Genesis & Evolution",
+              "file": "notes/petrology/1.html",
+              "pages": 90,
+              "added": "2026-12-14",
+              "tags": [
+                "部分熔融",
+                "減壓",
+                "加水",
+                "黏度",
+                "分離結晶",
+                "AFC",
+                "揮發分"
+              ]
+            },
+            {
+              "id": "petrology-3",
+              "num": "3",
+              "name": "火成岩基本分類",
+              "en": "Classification of Igneous Rocks",
+              "file": "notes/petrology/3.html",
+              "pages": 47,
+              "added": "2026-12-14",
+              "tags": [
+                "IUGS",
+                "QAPF",
+                "TAS",
+                "超基性岩",
+                "CIPW norm",
+                "黑曜岩",
+                "玻隕石",
+                "火山碎屑"
+              ]
+            },
+            {
+              "id": "petrology-4",
+              "num": "4",
+              "name": "中洋脊 MOR",
+              "en": "Mid-Ocean Ridges",
+              "file": "notes/petrology/4.html",
+              "pages": 75,
+              "added": "2026-12-14",
+              "tags": [
+                "MORB",
+                "擴張速率",
+                "蛇綠岩",
+                "席狀岩脈",
+                "斜長花岡岩",
+                "方輝橄欖岩",
+                "Moho"
+              ]
+            },
+            {
+              "id": "petrology-5",
+              "num": "5",
+              "name": "板內火成作用",
+              "en": "Within Plate",
+              "file": "notes/petrology/5.html",
+              "pages": 55,
+              "added": "2026-12-14",
+              "tags": [
+                "OIB",
+                "地函柱",
+                "LIP",
+                "洪流玄武岩",
+                "柱狀節理",
+                "大滅絕",
+                "鹼性岩",
+                "碳酸岩"
+              ]
+            },
             {
               "id": "petrology-6-1",
               "num": "6.1",
