@@ -119,6 +119,13 @@ details.q p{margin:0 0 10px;color:var(--blue);background:linear-gradient(transpa
 .hero{margin:0 0 20px}
 .hero p{margin:0 0 8px;color:var(--green)}
 .hero svg{width:100%;height:auto;display:block}
+.herolink{display:block;text-decoration:none;border:1.5px dashed var(--pencil);border-radius:14px 8px 16px 10px;padding:10px 14px 2px;background:rgba(255,255,255,.35)}
+.herolink:hover{border-color:var(--red)}
+.herofig{margin:0}
+.herofig svg{min-width:0!important;max-width:100%!important;max-height:420px}
+.herosrc{font-size:15px;color:var(--green);margin:6px 0 0}
+.herosrc button{min-height:36px;font-size:15px;padding:2px 12px}
+html[data-theme=dark] .herolink{background:rgba(255,255,255,.03)}
 .hero svg a{cursor:pointer}
 .hero svg a:hover .hl{fill:rgba(255,243,163,.5)}
 .cont{margin:8px 0 0}
@@ -235,11 +242,31 @@ const HERO=`<svg viewBox="0 0 900 300" role="img" aria-label="大洋岩石圈從
 function home(){
   side(null);
   const last=store.get('last');const ld=decks.find(d=>d.id===last);
-  $('#main').innerHTML=`<section class="hero"><h1>今天要複習哪一份？</h1><p>依 學期 › 課程 › 章節 › 簡報 整理。點圖上的紅框或下方清單開始。</p>${HERO}${ld?`<div class="cont"><button class="pri" id="go-last">繼續上次：${esc(ld.num+' '+ld.name)}</button></div>`:''}</section>`+
+  const hd=ld||decks[Math.floor(Math.random()*decks.length)];
+  $('#main').innerHTML=`<section class="hero"><h1>今天要複習哪一份？</h1><p>${ld?'繼續上次的單元，先看一張觀念圖暖身：':'隨機抽一個單元的觀念圖暖身：'}</p><div id="hero-fig"></div><div class="cont"><button class="pri" id="go-last">${ld?'繼續上次':'看這個單元'}：${esc(hd.num+' '+hd.name)}</button></div></section>`+
   cat.terms.map(t=>`<div class="term"><div class="tm">${esc(t.name)} <span class="en">${esc(t.en||'')}</span></div>`+t.courses.map(c=>`<section class="course"><h2>${esc(c.name)} <span class="en" style="font-size:15px">${esc(c.en)}</span></h2>${c.chapters.map(ch=>`<div class="ch">${esc(ch.name)}・${esc(ch.en)}</div>${ch.decks.map(d=>{return `<a class="deck" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)} ${esc(d.en)}<small>${esc(d.tags.join('・'))}</small></span></a>`}).join('')}`).join('')}</section>`).join('')+'</div>').join('')+
   `<div class="howto"><b>之後怎麼新增？</b> 把新的講義 PDF 丟進專案，跟 Claude 說「幫我做 X.X 的筆記並加到網站」，就會出現在對應的學期、課程與章節底下。</div>`;
-  const b=$('#go-last'); if(b) b.onclick=()=>location.hash=ld.id;
+  $('#go-last').onclick=()=>location.hash=hd.id;
+  heroFig(hd);
   document.title='手寫複習筆記本';
+}
+
+async function heroFig(d){
+  const box=$('#hero-fig'); let html;
+  try{html=await load(d)}catch(e){box.innerHTML=HERO;return}
+  if(!document.body.contains(box))return;
+  const t=document.createElement('template'); t.innerHTML=html;
+  const figs=[...t.content.querySelectorAll('figure.fig')];
+  if(!figs.length){box.innerHTML=HERO;return}
+  const key='hero:'+d.id, prev=store.get(key);
+  let i=Math.floor(Math.random()*figs.length);
+  if(figs.length>1&&i===prev)i=(i+1+Math.floor(Math.random()*(figs.length-1)))%figs.length;
+  store.set(key,i);
+  const f=figs[i], sec=f.closest('section'), h=sec&&sec.querySelector('h2');
+  f.classList.remove('sm'); f.classList.add('herofig');
+  box.innerHTML=`<a class="herolink" href="#${esc(d.id)}" data-sec="${esc(sec?sec.id:'')}">${f.outerHTML}</a><p class="herosrc">觀念圖 ${i+1}／${figs.length}・出自 ${esc(d.num+' '+d.name)} › ${esc(h?h.textContent:'')}　<button type="button" id="hero-next">換一張</button></p>`;
+  box.querySelector('.herolink').onclick=e=>{const s=e.currentTarget.dataset.sec;if(s)pendingSec=s};
+  $('#hero-next').onclick=()=>heroFig(d);
 }
 
 async function deck(d){
