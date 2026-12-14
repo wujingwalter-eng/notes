@@ -129,7 +129,7 @@ nav.side details.term>details{margin-left:8px}
 .course{margin:24px 0}
 .course h2{margin:0 0 4px}
 .course .ch{color:var(--black);margin:12px 0 4px}
-.deck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;padding:8px 14px;border:1.5px solid var(--pencil);border-radius:14px 8px 16px 10px;margin:10px 0;background:rgba(255,255,255,.6)}
+.deck{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;padding:8px 14px;border:1.5px solid var(--pencil);border-radius:14px 8px 16px 10px;margin:10px 0;background:rgba(255,255,255,.6)}
 .deck:hover{background:var(--hl)}
 .deck b{font-size:26px;color:var(--red)}
 .deck small{display:block;color:var(--green);font-size:15px;line-height:1.5}
@@ -170,7 +170,7 @@ const navClosed=()=>new Set(store.get('navClosed')||[]);
 function side(cur){
   const nav=$('#side'); const shut=navClosed(); const top=nav.scrollTop;
   const op=k=>`data-k="${esc(k)}"${shut.has(k)?'':' open'}`;
-  const cTree=c=>`<details ${op('c:'+c.id)}><summary>${esc(c.name)} <span class="en" style="font-weight:400">${esc(c.en)}</span></summary>${c.chapters.map(ch=>`<details class="ch" ${op('ch:'+c.id+'/'+ch.id)}><summary>${esc(ch.name)}</summary>${ch.decks.map(d=>{const r=rv(d.id);return `<a class="dk${d.id===cur?' on':''}" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)}</span><i>${r.n?'✓'+r.n:''}</i></a>`}).join('')}</details>`).join('')}</details>`;
+  const cTree=c=>`<details ${op('c:'+c.id)}><summary>${esc(c.name)} <span class="en" style="font-weight:400">${esc(c.en)}</span></summary>${c.chapters.map(ch=>`<details class="ch" ${op('ch:'+c.id+'/'+ch.id)}><summary>${esc(ch.name)}</summary>${ch.decks.map(d=>{return `<a class="dk${d.id===cur?' on':''}" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)}</span></a>`}).join('')}</details>`).join('')}</details>`;
   nav.innerHTML='<h4>學期 › 課程 › 章節 › 簡報</h4>'+cat.terms.map(t=>`<details class="term" ${op('t:'+(t.id||t.name))}><summary>${esc(t.name)}</summary>${t.courses.map(cTree).join('')}</details>`).join('');
   nav.scrollTop=top;
   if(!nav.dataset.bound){nav.dataset.bound='1';nav.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const z=navClosed();e.target.open?z.delete(k):z.add(k);store.set('navClosed',[...z])},true);}
@@ -208,8 +208,8 @@ function home(){
   side(null);
   const last=store.get('last');const ld=decks.find(d=>d.id===last);
   $('#main').innerHTML=`<section class="hero"><h1>今天要複習哪一份？</h1><p>依 學期 › 課程 › 章節 › 簡報 整理。點圖上的紅框或下方清單開始。</p>${HERO}${ld?`<div class="cont"><button class="pri" id="go-last">繼續上次：${esc(ld.num+' '+ld.name)}</button></div>`:''}</section>`+
-  cat.terms.map(t=>`<div class="term"><div class="tm">${esc(t.name)} <span class="en">${esc(t.en||'')}</span></div>`+t.courses.map(c=>`<section class="course"><h2>${esc(c.name)} <span class="en" style="font-size:15px">${esc(c.en)}</span></h2>${c.chapters.map(ch=>`<div class="ch">${esc(ch.name)}・${esc(ch.en)}</div>${ch.decks.map(d=>{const r=rv(d.id);return `<a class="deck" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)} ${esc(d.en)}<small>${esc(d.tags.join('・'))}</small></span><span class="st${r.n?' done':''}">${r.n?`複習 ${r.n} 次<br>${esc(r.last)}`:'尚未複習'}</span></a>`}).join('')}`).join('')}</section>`).join('')+'</div>').join('')+
-  `<div class="howto"><b>之後怎麼新增？</b> 把新的講義 PDF 丟進專案，跟 Claude 說「幫我做 X.X 的筆記並加到網站」，就會出現在對應的學期、課程與章節底下。複習次數只存在這個瀏覽器。</div>`;
+  cat.terms.map(t=>`<div class="term"><div class="tm">${esc(t.name)} <span class="en">${esc(t.en||'')}</span></div>`+t.courses.map(c=>`<section class="course"><h2>${esc(c.name)} <span class="en" style="font-size:15px">${esc(c.en)}</span></h2>${c.chapters.map(ch=>`<div class="ch">${esc(ch.name)}・${esc(ch.en)}</div>${ch.decks.map(d=>{return `<a class="deck" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)} ${esc(d.en)}<small>${esc(d.tags.join('・'))}</small></span></a>`}).join('')}`).join('')}</section>`).join('')+'</div>').join('')+
+  `<div class="howto"><b>之後怎麼新增？</b> 把新的講義 PDF 丟進專案，跟 Claude 說「幫我做 X.X 的筆記並加到網站」，就會出現在對應的學期、課程與章節底下。</div>`;
   const b=$('#go-last'); if(b) b.onclick=()=>location.hash=ld.id;
   document.title='手寫複習筆記本';
 }
@@ -218,11 +218,9 @@ async function deck(d){
   side(d.id); store.set('last',d.id);
   $('#main').innerHTML='<p>載入筆記中…</p>';
   let html; try{html=await load(d)}catch(e){$('#main').innerHTML='<p>這份筆記載入失敗，請重新整理。</p>';return}
-  const r=rv(d.id);
-  $('#main').innerHTML=`<div class="crumb">${d.course.term?esc(d.course.term.name)+' › ':''}${esc(d.course.name)} › ${esc(d.chapter.name)}</div><h1>${esc(d.num)} ${esc(d.name)} <span style="color:var(--mute);font-weight:500">${esc(d.en)}</span></h1><div class="meta"><span>講義 ${esc(d.pages)} 頁・建立 ${esc(d.added)}</span><span id="rvs">${r.n?`已複習 ${r.n} 次，上次 ${esc(r.last)}`:'尚未複習'}</span><button id="mark" class="pri">今天複習完了</button></div><nav class="toc" id="toc" aria-label="本頁段落"></nav><article id="art">${html}</article>`;
+  $('#main').innerHTML=`<div class="crumb">${d.course.term?esc(d.course.term.name)+' › ':''}${esc(d.course.name)} › ${esc(d.chapter.name)}</div><h1>${esc(d.num)} ${esc(d.name)} <span style="color:var(--mute);font-weight:500">${esc(d.en)}</span></h1><nav class="toc" id="toc" aria-label="本頁段落"></nav><article id="art">${html}</article>`;
   $('#toc').innerHTML=[...document.querySelectorAll('#art section')].map(s=>`<a href="#${esc(d.id)}" data-sec="${esc(s.id)}">${esc(s.querySelector('h2').textContent)}</a>`).join('');
   $('#toc').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.sec)?.scrollIntoView()};
-  $('#mark').onclick=()=>{const x=rv(d.id);const t=today();if(x.last!==t){x.n++;x.last=t;store.set('rv:'+d.id,x)}$('#rvs').textContent=`已複習 ${x.n} 次，上次 ${x.last}`;side(d.id)};
   const q=$('#art #s-quiz');
   if(q){const bar=document.createElement('div');bar.className='qbar';bar.innerHTML='<button id="qa">全部展開答案</button><button id="qc">全部收起</button>';q.querySelector('h2').after(bar);
     $('#qa').onclick=()=>q.querySelectorAll('details').forEach(x=>x.open=true);$('#qc').onclick=()=>q.querySelectorAll('details').forEach(x=>x.open=false);}
