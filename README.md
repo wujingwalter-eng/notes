@@ -4,7 +4,7 @@
 
 - `index.html`：網站外殼（側欄目錄、搜尋、複習紀錄、首頁剖面圖）
 - `data/catalog.json`：課程 > 章節 > 簡報 目錄。新增簡報時在對應 chapter 的 `decks` 加一筆
-- `notes/<course>/<num>.html`：每份簡報的筆記片段，由多個 `<section id="s-...">` 組成，每段一個 `<h2>`
+- `notes/petrology/*.html`（Petrol 期末講義）、`notes/earth/*.html`（上課講義與實習）：每份簡報的筆記片段，由多個 `<section id="s-...">` 組成，每段一個 `<h2>`
 
 ## 新增一份簡報
 1. 讀講義 PDF，依 6-1.html 的格式寫 `notes/<course>/<x-y>.html`（一句話總結、各主題段落、關鍵詞中英對照 `table.gloss`、自我測驗 `details.q`；講義頁碼用 `<span class="pg">p.N</span>`）
