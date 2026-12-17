@@ -197,6 +197,16 @@ html.side-collapsed main{margin-left:auto;margin-right:auto}
   html[data-theme=dark] nav.side{background:#1b1d21}
 }
 @media(prefers-reduced-motion:reduce){.wrap,nav.side,#sidetog .chev{transition:none}}
+
+#main{zoom:var(--z,1);max-width:calc(940px / var(--z,1))}
+.zoombar{position:fixed;right:16px;bottom:14px;z-index:8;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(59,66,71,.92);color:#f4f1ea;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:15px}
+.zoombar button{min-height:32px;min-width:32px;padding:0 6px;border:none;background:transparent;color:#f4f1ea;font-size:20px;line-height:1;border-radius:6px}
+.zoombar button:hover{background:rgba(255,255,255,.14)}
+.zoombar #zpct{font-size:15px;min-width:52px}
+.zoombar input{width:130px;accent-color:#f2e6a8;cursor:pointer}
+html[data-theme=dark] .zoombar{background:rgba(16,18,20,.92);border:1px solid #3a3d42}
+@media(max-width:820px){.zoombar input{width:90px}.zoombar{right:8px;bottom:8px}}
+@media print{.zoombar{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -208,6 +218,7 @@ html.side-collapsed main{margin-left:auto;margin-right:auto}
 <nav class="side" id="side" aria-label="課程目錄"><h4>課程 › 章節 › 簡報</h4></nav>
 <main id="main"><p>載入中…</p></main>
 </div>
+<div class="zoombar" role="group" aria-label="筆記縮放"><button type="button" id="zout" aria-label="縮小">−</button><input type="range" id="zr" min="50" max="200" step="10" value="100" aria-label="縮放比例"><button type="button" id="zin" aria-label="放大">+</button><button type="button" id="zpct" title="點一下回到 100%">100%</button></div>
 <footer>手寫風格複習筆記・依課堂講義整理，僅供個人複習</footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="pencil" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5a5a5a"/></marker></defs></svg>
 <script>
@@ -340,6 +351,14 @@ $('#side').addEventListener('click',e=>{if(mob.matches&&e.target.closest('a.dk')
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='b'){e.preventDefault();toggleSide()}else if(e.key==='Escape'&&root.classList.contains('side-open')){root.classList.remove('side-open');sideState()}});
 mob.addEventListener('change',()=>{root.classList.remove('side-open');let c=null;try{c=localStorage.getItem('sideCollapsed')}catch(e){}root.classList.toggle('side-collapsed',!mob.matches&&c==='1');sideState()});
 sideState();
+
+const zr=$('#zr'),zp=$('#zpct'),mainEl=$('#main');
+function setZoom(v,save){v=Math.max(50,Math.min(200,Math.round(v/10)*10));mainEl.style.setProperty('--z',v/100);zr.value=v;zp.textContent=v+'%';if(save)try{localStorage.setItem('zoom',v)}catch(e){}}
+zr.oninput=()=>setZoom(+zr.value,true);
+$('#zin').onclick=()=>setZoom(+zr.value+10,true);
+$('#zout').onclick=()=>setZoom(+zr.value-10,true);
+zp.onclick=()=>setZoom(100,true);
+{let z=100;try{z=+localStorage.getItem('zoom')||100}catch(e){}setZoom(z,false)}
 
 const themeBtn=$('#theme');
 function setThemeLabel(){const d=document.documentElement.dataset.theme==='dark';themeBtn.textContent=d?'淺色模式':'深色模式';themeBtn.setAttribute('aria-pressed',d)}
