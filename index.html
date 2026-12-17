@@ -230,10 +230,10 @@ html[data-theme=dark] .zoombar .zt::after{background:#6b6966}
 #splitbtn{flex:none;margin-top:6px;font-size:16px;padding:4px 14px;min-height:38px}
 html.split.indeck #splitbtn{border-color:var(--red);color:var(--red)}
 .slides{display:none}
-html.split.indeck .slides{display:flex;flex-direction:column;position:fixed;top:68px;right:0;bottom:26px;width:50vw;z-index:6;background:#e9e6df;border-left:1px solid #cfcac0}
-html.split.indeck .wrap{margin-right:50vw;max-width:none}
+html.split.indeck .slides{display:flex;flex-direction:column;position:fixed;top:68px;left:0;bottom:26px;width:50vw;z-index:6;background:#e9e6df;border-right:1px solid #cfcac0}
+html.split.indeck .wrap{margin-left:50vw;max-width:none}
 @media(min-width:821px){html.split.indeck:not(.side-pinned) .wrap{grid-template-columns:0 minmax(0,1fr)}html.split.indeck:not(.side-pinned) nav.side{opacity:0;visibility:hidden;overflow:hidden;padding-left:0;padding-right:0}html.split.indeck:not(.side-pinned) .pagebox{padding-left:12px}}
-html.split.indeck footer{margin-right:50vw}
+html.split.indeck footer{margin-left:50vw}
 .slides .sbar{display:flex;align-items:center;gap:8px;padding:4px 10px;font-size:15px;color:var(--black);border-bottom:1px solid #cfcac0;min-height:40px}
 .slides .sbar .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--green)}
 .slides .sbar button{min-height:32px;font-size:14px;padding:2px 10px}
@@ -250,9 +250,9 @@ html[data-theme=dark] .slides .sview{background:#0f1012}
 .slides .pick.over{border-color:var(--red);background:var(--hl)}
 .slides .pick small{color:var(--green);font-size:15px;line-height:1.6}
 html.split.indeck .pg{cursor:pointer;text-decoration:underline dotted}
-html[data-theme=dark].split.indeck .slides{background:#15171a;border-left-color:#33363a}
+html[data-theme=dark].split.indeck .slides{background:#15171a;border-right-color:#33363a}
 html[data-theme=dark] .slides .sbar{border-bottom-color:#33363a}
-@media(max-width:820px){html.split.indeck .slides{top:auto;left:0;width:auto;height:50vh}html.split.indeck .wrap,html.split.indeck footer{margin-right:0}html.split.indeck body{padding-bottom:calc(50vh + 26px)}}
+@media(max-width:820px){html.split.indeck .slides{top:auto;left:0;width:auto;height:50vh}html.split.indeck .wrap,html.split.indeck footer{margin-left:0}html.split.indeck body{padding-bottom:calc(50vh + 26px)}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
