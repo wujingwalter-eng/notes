@@ -224,6 +224,35 @@ html[data-theme=dark] .zoombar input::-webkit-slider-thumb{background:#c8c6c4}
 html[data-theme=dark] .zoombar input::-moz-range-thumb{background:#c8c6c4}
 html[data-theme=dark] .zoombar .zt::after{background:#6b6966}
 @media print{.zoombar{display:none}}
+
+.dhead{display:flex;align-items:flex-start;gap:12px}
+.dhead h1{flex:1}
+#splitbtn{flex:none;margin-top:6px;font-size:16px;padding:4px 14px;min-height:38px}
+html.split.indeck #splitbtn{border-color:var(--red);color:var(--red)}
+.slides{display:none}
+html.split.indeck .slides{display:flex;flex-direction:column;position:fixed;top:68px;right:0;bottom:26px;width:50vw;z-index:6;background:#e9e6df;border-left:1px solid #cfcac0}
+html.split.indeck .wrap{margin-right:50vw;max-width:none}
+@media(min-width:821px){html.split.indeck:not(.side-pinned) .wrap{grid-template-columns:0 minmax(0,1fr)}html.split.indeck:not(.side-pinned) nav.side{opacity:0;visibility:hidden;overflow:hidden;padding-left:0;padding-right:0}html.split.indeck:not(.side-pinned) .pagebox{padding-left:12px}}
+html.split.indeck footer{margin-right:50vw}
+.slides .sbar{display:flex;align-items:center;gap:8px;padding:4px 10px;font-size:15px;color:var(--black);border-bottom:1px solid #cfcac0;min-height:40px}
+.slides .sbar .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--green)}
+.slides .sbar button{min-height:32px;font-size:14px;padding:2px 10px}
+.slides .sview{flex:1;overflow:auto;padding:10px 12px;background:#d8d4cc}
+.slides .spage{position:relative;width:100%;aspect-ratio:1/var(--ratio,0.75);background:#fff;margin:0 0 10px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.slides .spage canvas{display:block;width:100%;height:100%}
+.slides .spage .pn{position:absolute;right:6px;bottom:4px;font:12px system-ui,sans-serif;color:#888;background:rgba(255,255,255,.8);padding:0 4px;border-radius:3px}
+.slides .sload{padding:20px;color:var(--green)}
+.slides .spg{font-size:14px;color:var(--green);white-space:nowrap}
+.slides .spg input{width:4.2em;font:14px system-ui,sans-serif;padding:2px 4px;border:1px solid #bbb;border-radius:4px;background:var(--paper);color:var(--black)}
+html[data-theme=dark] .slides .sview{background:#0f1012}
+
+.slides .pick{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:var(--blue);border:2px dashed transparent;margin:12px;border-radius:12px}
+.slides .pick.over{border-color:var(--red);background:var(--hl)}
+.slides .pick small{color:var(--green);font-size:15px;line-height:1.6}
+html.split.indeck .pg{cursor:pointer;text-decoration:underline dotted}
+html[data-theme=dark].split.indeck .slides{background:#15171a;border-left-color:#33363a}
+html[data-theme=dark] .slides .sbar{border-bottom-color:#33363a}
+@media(max-width:820px){html.split.indeck .slides{top:auto;left:0;width:auto;height:50vh}html.split.indeck .wrap,html.split.indeck footer{margin-right:0}html.split.indeck body{padding-bottom:calc(50vh + 26px)}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -235,6 +264,7 @@ html[data-theme=dark] .zoombar .zt::after{background:#6b6966}
 <nav class="side" id="side" aria-label="課程目錄"><h4>課程 › 章節 › 簡報</h4></nav>
 <div class="pagebox" id="pagebox"><main id="main"><p>載入中…</p></main></div>
 </div>
+<aside class="slides" id="slides" aria-label="對照簡報"></aside>
 <div class="zoombar" role="group" aria-label="筆記縮放"><button type="button" id="zout" aria-label="縮小" title="縮小">−</button><span class="zt"><input type="range" id="zr" min="0" max="100" step="1" value="50" aria-label="縮放比例"></span><button type="button" id="zin" aria-label="放大" title="放大">+</button><button type="button" id="zpct" title="點一下回到 100%">100%</button></div>
 <footer>手寫風格複習筆記・依課堂講義整理，僅供個人複習</footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="pencil" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5a5a5a"/></marker></defs></svg>
@@ -288,7 +318,7 @@ const HERO=`<svg viewBox="0 0 900 300" role="img" aria-label="大洋岩石圈從
 </svg>`;
 
 function home(){
-  side(null);
+  side(null); root.classList.remove('indeck'); curDeck=null;
   const last=store.get('last');const ld=decks.find(d=>d.id===last);
   const hd=ld||decks[Math.floor(Math.random()*decks.length)];
   $('#main').innerHTML=`<section class="hero"><h1>今天要複習哪一份？</h1><p>${ld?'繼續上次的單元，先看一張觀念圖暖身：':'隨機抽一個單元的觀念圖暖身：'}</p><div id="hero-fig"></div><div class="cont"><button class="pri" id="go-last">${ld?'繼續上次':'看這個單元'}：${esc(hd.num+' '+hd.name)}</button></div></section>`+
@@ -318,16 +348,18 @@ async function heroFig(d){
 }
 
 async function deck(d){
-  side(d.id); store.set('last',d.id);
+  side(d.id); store.set('last',d.id); root.classList.add('indeck');
   $('#main').innerHTML='<p>載入筆記中…</p>';
   let html; try{html=await load(d)}catch(e){$('#main').innerHTML='<p>這份筆記載入失敗，請重新整理。</p>';return}
-  $('#main').innerHTML=`<div class="crumb">${d.course.term?esc(d.course.term.name)+' › ':''}${esc(d.course.name)} › ${esc(d.chapter.name)}</div><h1>${esc(d.num)} ${esc(d.name)} <span style="color:var(--mute);font-weight:500">${esc(d.en)}</span></h1><nav class="toc" id="toc" aria-label="本頁段落"></nav><article id="art">${html}</article>`;
+  $('#main').innerHTML=`<div class="crumb">${d.course.term?esc(d.course.term.name)+' › ':''}${esc(d.course.name)} › ${esc(d.chapter.name)}</div><div class="dhead"><h1>${esc(d.num)} ${esc(d.name)} <span style="color:var(--mute);font-weight:500">${esc(d.en)}</span></h1><button id="splitbtn" type="button" aria-pressed="false">對照簡報</button></div><nav class="toc" id="toc" aria-label="本頁段落"></nav><article id="art">${html}</article>`;
   $('#toc').innerHTML=[...document.querySelectorAll('#art section')].map(s=>`<a href="#${esc(d.id)}" data-sec="${esc(s.id)}">${esc(s.querySelector('h2').textContent)}</a>`).join('');
   $('#toc').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.sec)?.scrollIntoView()};
   const q=$('#art #s-quiz');
   if(q){const bar=document.createElement('div');bar.className='qbar';bar.innerHTML='<button id="qa">全部展開答案</button><button id="qc">全部收起</button>';q.querySelector('h2').after(bar);
     $('#qa').onclick=()=>q.querySelectorAll('details').forEach(x=>x.open=true);$('#qc').onclick=()=>q.querySelectorAll('details').forEach(x=>x.open=false);}
   document.title=d.num+' '+d.name+'｜複習筆記';
+  curDeck=d; $('#splitbtn').onclick=()=>toggleSplit(); $('#art').addEventListener('click',e=>{const g=e.target.closest('.pg');if(g&&root.classList.contains('split')){const m=g.textContent.match(/p\.?\s*(\d+)/);if(m)gotoPage(+m[1])}});
+  if(root.classList.contains('split'))showSlides(); splitLabel();
   if(pendingSec){const el=document.getElementById(pendingSec);pendingSec=null;if(el){el.scrollIntoView();el.style.outline='2px solid var(--acc2)';setTimeout(()=>el.style.outline='',1600)}}else window.scrollTo(0,0);
 }
 
@@ -341,6 +373,7 @@ async function buildIndex(){
 }
 async function search(term){
   term=term.trim(); if(!term){route();return}
+  root.classList.remove('indeck'); curDeck=null;
   const all=await buildIndex(); const t=term.toLowerCase();
   const hits=all.filter(x=>x.text.toLowerCase().includes(t));
   side(null);
@@ -360,8 +393,9 @@ window.addEventListener('hashchange',()=>{$('#q').value='';route()});
 
 
 const sideBtn=$('#sidetog'), root=document.documentElement, mob=matchMedia('(max-width:820px)');
-function sideState(){const open=mob.matches?root.classList.contains('side-open'):!root.classList.contains('side-collapsed');sideBtn.setAttribute('aria-expanded',open);sideBtn.setAttribute('aria-label',open?'收起目錄':'展開目錄')}
-function toggleSide(){if(mob.matches){root.classList.toggle('side-open')}else{const c=root.classList.toggle('side-collapsed');try{localStorage.setItem('sideCollapsed',c?'1':'0')}catch(e){}}sideState()}
+function sideState(){const open=mob.matches?root.classList.contains('side-open'):(root.classList.contains('split')&&root.classList.contains('indeck'))?root.classList.contains('side-pinned'):!root.classList.contains('side-collapsed');sideBtn.setAttribute('aria-expanded',open);sideBtn.setAttribute('aria-label',open?'收起目錄':'展開目錄')}
+const inSplit=()=>root.classList.contains('split')&&root.classList.contains('indeck')&&!mob.matches;
+function toggleSide(){if(mob.matches){root.classList.toggle('side-open')}else if(inSplit()){root.classList.toggle('side-pinned')}else{const c=root.classList.toggle('side-collapsed');try{localStorage.setItem('sideCollapsed',c?'1':'0')}catch(e){}}sideState()}
 sideBtn.onclick=toggleSide;
 $('#scrim').onclick=()=>{root.classList.remove('side-open');sideState()};
 $('#side').addEventListener('click',e=>{if(mob.matches&&e.target.closest('a.dk')){root.classList.remove('side-open');sideState()}});
@@ -379,6 +413,78 @@ $('#zout').onclick=()=>setZoom(Math.ceil(zoom/10)*10-10,true);
 zp.onclick=()=>setZoom(100,true);
 {let z=100;try{z=+localStorage.getItem('zoom')||100}catch(e){}setZoom(z,false)}
 let fitW=0;new ResizeObserver(()=>{const w=pbox.clientWidth;if(w!==fitW){fitW=w;fitPage()}}).observe(pbox);fitPage();
+
+/* ---------- 對照簡報：PDF 只存在這台裝置的瀏覽器（IndexedDB），不會上傳 ---------- */
+let curDeck=null, slideURL=null, slideFor=null;
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('slides',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idbGet=async k=>{const db=await idb();return new Promise(ok=>{const q=db.transaction('f').objectStore('f').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})};
+const idbPut=async(k,v)=>{const db=await idb();return new Promise((ok,no)=>{const t=db.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})};
+const idbDel=async k=>{const db=await idb();return new Promise(ok=>{const t=db.transaction('f','readwrite');t.objectStore('f').delete(k);t.oncomplete=ok;t.onerror=ok})};
+function splitLabel(){const b=$('#splitbtn');if(!b)return;const on=root.classList.contains('split');b.textContent=on?'關閉簡報':'對照簡報';b.setAttribute('aria-pressed',on);sideState()}
+function toggleSplit(force){const on=force!==undefined?force:!root.classList.contains('split');root.classList.toggle('split',on);try{localStorage.setItem('split',on?'1':'0')}catch(e){}if(on)showSlides();else $('#slides').innerHTML='';splitLabel()}
+async function showSlides(){
+  const d=curDeck, box=$('#slides'); if(!d)return;
+  let rec=null; try{rec=await idbGet(d.id)}catch(e){}
+  if(curDeck!==d)return;
+  if(slideURL&&slideFor!==d.id){URL.revokeObjectURL(slideURL);slideURL=null;slideFor=null}
+  if(!rec){
+    box.innerHTML=`<div class="sbar"><span class="nm">${esc(d.num+' '+d.name)} 的簡報</span><button type="button" id="sclose">關閉</button></div><div class="pick" id="spick"><b>選擇這個單元的簡報 PDF</b><button type="button" class="pri" id="sfile">從電腦選檔案</button><small>也可以直接把 PDF 拖到這裡。<br>檔案只存在這個瀏覽器裡，不會上傳到網路；之後打開這個單元會自動顯示。<br>PowerPoint 檔請先另存成 PDF。</small><input type="file" id="sin" accept="application/pdf,.pdf" hidden></div>`;
+    const inp=$('#sin'), pk=$('#spick');
+    $('#sfile').onclick=()=>inp.click(); inp.onchange=()=>inp.files[0]&&saveSlide(d,inp.files[0]);
+    pk.ondragover=e=>{e.preventDefault();pk.classList.add('over')}; pk.ondragleave=()=>pk.classList.remove('over');
+    pk.ondrop=e=>{e.preventDefault();pk.classList.remove('over');const f=e.dataTransfer.files[0];if(f)saveSlide(d,f)};
+  }else{
+    if(!slideURL){slideURL=URL.createObjectURL(new Blob([rec.blob],{type:'application/pdf'}));slideFor=d.id}
+    box.innerHTML=`<div class="sbar"><span class="nm" title="${esc(rec.name)}">${esc(rec.name)}</span><button type="button" id="schange">換檔案</button><button type="button" id="sclose">關閉</button><input type="file" id="sin" accept="application/pdf,.pdf" hidden></div><div class="sview" id="sview" tabindex="0" aria-label="簡報 ${esc(d.num+' '+d.name)}"><p class="sload">簡報載入中…</p></div>`;
+    $('#sbar-pg')?.remove(); $('#schange').insertAdjacentHTML('beforebegin','<span id="sbar-pg" class="spg"><input id="spgin" type="number" min="1" value="1" aria-label="跳到第幾頁"> / <span id="spgn">…</span></span>');
+    $('#spgin').onchange=()=>gotoPage(+$('#spgin').value);
+    renderPdf(d);
+    const inp=$('#sin'); $('#schange').onclick=()=>inp.click(); inp.onchange=()=>inp.files[0]&&saveSlide(d,inp.files[0]);
+  }
+  $('#sclose').onclick=()=>toggleSplit(false);
+}
+async function saveSlide(d,f){
+  if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){alertBox('請選擇 PDF 檔（PowerPoint 請先另存成 PDF）');return}
+  $('#slides').querySelector('.pick, iframe')?.replaceWith(Object.assign(document.createElement('div'),{className:'pick',textContent:'儲存中…'}));
+  try{await idbPut(d.id,{name:f.name,blob:f})}catch(e){alertBox('瀏覽器空間不足，存不下這個檔案。');return}
+  if(slideURL){URL.revokeObjectURL(slideURL);slideURL=null;slideFor=null}
+  if(curDeck===d)showSlides();
+}
+function alertBox(m){const b=$('#slides');b.insertAdjacentHTML('afterbegin',`<div class="sbar" style="color:var(--red)">${esc(m)}</div>`)}
+let pdfLib=null, pdfDoc=null, pdfFor=null, pdfObs=null, pdfW=0;
+async function renderPdf(d){
+  const view=$('#sview');
+  try{
+    if(!pdfLib){pdfLib=await import('./vendor/pdfjs/pdf.min.mjs');pdfLib.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.mjs'}
+    if(pdfFor!==d.id){if(pdfDoc){pdfDoc.destroy();pdfDoc=null}
+      pdfDoc=await pdfLib.getDocument({url:slideURL,cMapUrl:'vendor/pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'vendor/pdfjs/standard_fonts/'}).promise;pdfFor=d.id}
+  }catch(e){if(view)view.innerHTML='<p class="sload">這個 PDF 打不開，請按「換檔案」重新選一次。</p>';return}
+  if(curDeck!==d||!document.body.contains(view))return;
+  const n=pdfDoc.numPages; $('#spgn').textContent=n; $('#spgin').max=n;
+  const p1=await pdfDoc.getPage(1); const vp=p1.getViewport({scale:1}); const ratio=vp.height/vp.width;
+  view.innerHTML=''; view.style.setProperty('--ratio',ratio);
+  for(let i=1;i<=n;i++){const b=document.createElement('div');b.className='spage';b.dataset.n=i;b.innerHTML=`<span class="pn">${i}</span>`;view.appendChild(b)}
+  if(pdfObs)pdfObs.disconnect();
+  pdfObs=new IntersectionObserver(es=>{for(const e of es){const b=e.target;if(e.isIntersecting){drawPage(b)}}
+  },{root:view,rootMargin:'600px 0px'});
+  let st=0; view.onscroll=()=>{cancelAnimationFrame(st);st=requestAnimationFrame(()=>{const y=view.scrollTop+view.offsetTop+40;let cur=1;for(const b of view.children){if(b.offsetTop<=y)cur=+b.dataset.n||cur;else break}const inp=$('#spgin');if(inp&&document.activeElement!==inp)inp.value=cur})};
+  view.querySelectorAll('.spage').forEach(b=>pdfObs.observe(b));
+  pdfW=view.clientWidth;
+  if(pendingPage){gotoPage(pendingPage);pendingPage=0}
+}
+async function drawPage(b){
+  if(b.dataset.w==String(pdfW)||b.dataset.busy)return; b.dataset.busy='1';
+  try{const pg=await pdfDoc.getPage(+b.dataset.n);const w=b.clientWidth;const dpr=Math.min(2,devicePixelRatio||1);
+    const vp=pg.getViewport({scale:w*dpr/pg.getViewport({scale:1}).width});
+    const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+    await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    b.querySelector('canvas')?.remove();b.prepend(c);b.dataset.w=pdfW}catch(e){}
+  delete b.dataset.busy;
+}
+let pendingPage=0;
+function gotoPage(n){const v=$('#sview');const b=v&&v.querySelector(`.spage[data-n="${n}"]`);if(!b){pendingPage=n;return}v.scrollTop=b.offsetTop-v.offsetTop;}
+new ResizeObserver(()=>{const v=$('#sview');if(!v||!pdfDoc)return;const w=v.clientWidth;if(Math.abs(w-pdfW)>40){pdfW=w;v.querySelectorAll('.spage').forEach(b=>{delete b.dataset.w});v.querySelectorAll('.spage').forEach(b=>{const r=b.getBoundingClientRect(),vr=v.getBoundingClientRect();if(r.bottom>vr.top-600&&r.top<vr.bottom+600)drawPage(b)})}}).observe($('#slides'));
+try{if(localStorage.getItem('split')==='1')root.classList.add('split')}catch(e){}
 
 const themeBtn=$('#theme');
 function setThemeLabel(){const d=document.documentElement.dataset.theme==='dark';themeBtn.textContent=d?'淺色模式':'深色模式';themeBtn.setAttribute('aria-pressed',d)}
