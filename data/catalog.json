@@ -191,37 +191,71 @@
               "decks": [
                 {
                   "id": "lab-l1",
-                  "num": "L1",
-                  "name": "偏光顯微鏡與礦物光學性質",
-                  "en": "Polarizing microscope",
-                  "file": "notes/earth/lab-l1.html",
-                  "pages": 44,
-                  "added": "2026-12-14",
+                  "num": "A",
+                  "name": "偏光顯微鏡與造岩礦物",
+                  "en": "Microscope & minerals",
+                  "file": "notes/earth/lab-min.html",
+                  "pages": 95,
+                  "added": "2026-12-19",
                   "tags": [
                     "PPL",
                     "XPL",
-                    "浮影",
                     "干涉色",
                     "消光",
-                    "雙折射率"
+                    "雙晶",
+                    "造岩礦物",
+                    "期末考須知"
+                  ]
+                },
+                {
+                  "id": "lab-ign",
+                  "num": "B",
+                  "name": "火成岩分類、組織與手標本",
+                  "en": "Igneous rocks",
+                  "file": "notes/earth/lab-ign.html",
+                  "pages": 70,
+                  "added": "2026-12-19",
+                  "tags": [
+                    "QAPF",
+                    "超基性岩",
+                    "斑狀",
+                    "嵌晶",
+                    "文象",
+                    "手標本命名"
                   ]
                 },
                 {
                   "id": "lab-l2",
-                  "num": "L2",
-                  "name": "變質岩、變質相、變質礦物",
+                  "num": "C",
+                  "name": "變質岩、變質相與組構",
                   "en": "Metamorphic rocks",
-                  "file": "notes/earth/lab-l2.html",
-                  "pages": 59,
+                  "file": "notes/earth/lab-meta.html",
+                  "pages": 106,
                   "added": "2026-12-19",
                   "tags": [
-                    "變質作用",
                     "變質相",
-                    "指標礦物",
-                    "葉理",
-                    "片岩",
-                    "榴輝岩",
-                    "薄片辨認"
+                    "命名原則",
+                    "變質礦物",
+                    "變晶",
+                    "殘碎斑晶",
+                    "再結晶"
+                  ]
+                },
+                {
+                  "id": "lab-sed",
+                  "num": "D",
+                  "name": "沉積岩岩象",
+                  "en": "Sedimentary rocks",
+                  "file": "notes/earth/lab-sed.html",
+                  "pages": 23,
+                  "added": "2026-12-19",
+                  "tags": [
+                    "顆粒",
+                    "基質",
+                    "膠結物",
+                    "淘選",
+                    "QFL",
+                    "海綠石"
                   ]
                 }
               ]
