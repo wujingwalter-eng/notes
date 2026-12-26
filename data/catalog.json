@@ -259,6 +259,27 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "quiz",
+              "name": "小考與考古題",
+              "en": "Quizzes",
+              "decks": [
+                {
+                  "id": "petrology-quiz",
+                  "num": "Q",
+                  "name": "上課小考彙整",
+                  "en": "Quizzes & past exams",
+                  "file": "notes/petrology/quiz.html",
+                  "pages": 0,
+                  "added": "2026-12-26",
+                  "tags": [
+                    "5 次小考",
+                    "參考答案",
+                    "範圍外考古題"
+                  ]
+                }
+              ]
             }
           ]
         },
