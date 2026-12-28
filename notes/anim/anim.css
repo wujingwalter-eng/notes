@@ -1,0 +1,27 @@
+html{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+:root{--text-primary:#2b2b2b;--text-secondary:#6b6b6b;--text-danger:#c0392b;--bg:#fffdf6;
+--g-f:#d9ead3;--g-s:#4c7a3f;--gr-f:#e3e1dc;--gr-s:#6d6a64;--tl-f:#cfe7e3;--tl-s:#2f7a70;--b-f:#d6e4f5;--b-s:#2f5f9e;
+--r-f:#f5c9c2;--r-s:#b3362b;--a-f:#f8e5bf;--a-s:#a56a12;--p-f:#e4d7f0;--p-s:#6d4a99;--c-f:#f7d3c6;--c-s:#b5532f}
+html[data-theme=dark]{--text-primary:#e8e4da;--text-secondary:#a9a49a;--text-danger:#ff8a7a;--bg:#1d2024;
+--g-f:#2f4a2a;--g-s:#9ccf8c;--gr-f:#3a3a38;--gr-s:#b9b4aa;--tl-f:#234643;--tl-s:#8fd3c8;--b-f:#25384f;--b-s:#93b7ea;
+--r-f:#5a2620;--r-s:#ff8a7a;--a-f:#4d3b1a;--a-s:#f0c070;--p-f:#3d2f50;--p-s:#c6a8ec;--c-f:#55301f;--c-s:#f4a07e}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{font-family:"Iansui","LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",system-ui,sans-serif;color:var(--text-primary);font-size:15px;padding:4px 2px 6px}
+svg text{font-family:inherit;fill:var(--text-primary)}
+.t,.th{font-size:14px;font-weight:700}
+.ts{font-size:13px}
+.c-green>*,.c-green{fill:var(--g-f);stroke:var(--g-s)}
+.c-gray>*,.c-gray{fill:var(--gr-f);stroke:var(--gr-s)}
+.c-teal>*,.c-teal{fill:var(--tl-f);stroke:var(--tl-s)}
+.c-blue>*,.c-blue{fill:var(--b-f);stroke:var(--b-s)}
+.c-red>*,.c-red{fill:var(--r-f);stroke:var(--r-s)}
+.c-amber>*,.c-amber{fill:var(--a-f);stroke:var(--a-s)}
+.c-purple>*,.c-purple{fill:var(--p-f);stroke:var(--p-s)}
+.c-coral>*,.c-coral{fill:var(--c-f);stroke:var(--c-s)}
+svg [class^="c-"],svg [class^="c-"]>*{stroke-width:1.2}
+svg text.ts,svg text.th,svg text.t,svg g[class^="c-"] text{fill:var(--text-primary);stroke:none}
+.arr{stroke:var(--text-primary);stroke-width:1.5;fill:none}
+button{font:inherit;font-size:14px;color:var(--text-primary);background:transparent;border:1.5px solid var(--text-secondary);border-radius:6px;padding:5px 12px;cursor:pointer;min-height:36px}
+button:hover{border-color:var(--text-primary)}
+input[type=range]{accent-color:var(--text-danger)}

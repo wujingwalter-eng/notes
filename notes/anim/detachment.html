@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拆離斷層動畫</title><link rel="stylesheet" href="anim.css"><script src="anim.js"></script></head><body>
+<div style="color:var(--text-primary)"><svg viewBox="0 0 680 380" width="100%" role="img" aria-label="拆離斷層把地函拉到海床的動畫"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<g class="c-green"><path id="m"/></g><g class="c-gray"><path id="g"/></g><g class="c-teal"><path id="k"/></g><g class="c-blue"><path id="l"/></g>
+<path id="f" class="arr" fill="none" style="stroke-width:3"/>
+<g class="c-red"><circle id="dot" r="7"/></g>
+<text class="ts" x="20" y="30">海水</text><text class="th" x="20" y="112">上盤（中軸側，視為不動）</text>
+<text class="th" x="540" y="62">下盤被拉開</text><line class="arr" x1="540" y1="76" x2="640" y2="76" marker-end="url(#ah)"/>
+<text class="ts" x="24" y="200">輝長岩</text><text class="ts" x="24" y="250">地函</text><text class="ts" x="560" y="330">地函（固體）</text><text class="ts" x="150" y="330">拆離斷層</text>
+<text id="gt" class="ts" text-anchor="middle">輝長岩露出</text><text id="mt" class="th" text-anchor="middle">地函露出</text></svg>
+<div id="cap" style="min-height:3em;font-size:15px;line-height:1.5"></div>
+<div style="display:flex;gap:12px;align-items:center"><button id="b" style="min-width:72px;padding:6px 12px">播放</button><input id="r" type="range" min="0" max="1000" value="0" aria-label="動畫進度" style="flex:1"></div>
+<div style="font-size:13px;color:var(--text-secondary);margin-top:8px">藍＝熔岩，藍綠＝岩脈，灰＝輝長岩，綠＝地函，紅點＝同一塊地函岩石。示意圖，未按比例。</div></div>
+<script>
+(function(){
+const $=i=>document.getElementById(i),X=250,Y=130,B=375,S=Math.sin(50*Math.PI/180),C=Math.cos(50*Math.PI/180),T=S/C,TM=230;
+let q=0,on=false,last=0;
+function top(x,t){if(x<X)return Y+(X-x)*T;let u=Math.min(1,(x-X)/45);u=u*u*(3-2*u);return Y-36*t/TM*u*Math.exp(-Math.pow((x-X-75)/75,2))}
+function lay(a,b,t){let U=[],L=[];const x0=X-(B-Y)/T;for(let x=x0;x<=680;x+=2){const p=x<X?(x-X)/C:x-X,e=Math.max(0,t-p)*S,s=top(x,t);U.push([x,Math.min(B,s+Math.max(0,a-e))]);L.push([x,b>900?B:Math.min(B,s+Math.max(0,b-e))])}
+const P=U.concat(L.reverse()).map(v=>v[0].toFixed(1)+' '+v[1].toFixed(1)).join('L');
+const bb=Math.min(b,B-Y);return 'M'+P+'ZM0 '+(Y+a)+'L'+(X-a/T)+' '+(Y+a)+'L'+(X-bb/T)+' '+(Y+bb)+'L0 '+(Y+bb)+'Z'}
+function draw(){const t=q*TM;$('l').setAttribute('d',lay(0,16,t));$('k').setAttribute('d',lay(16,38,t));$('g').setAttribute('d',lay(38,90,t));$('m').setAttribute('d',lay(90,999,t));
+let d='M'+(X-(B-Y)/T)+' '+B+'L'+X+' '+Y;for(let x=X+2;x<=X+t;x+=2)d+='L'+x+' '+top(x,t).toFixed(1);$('f').setAttribute('d',d);
+const p=t-125/S,x=p<0?X+p*C:X+p;$('dot').setAttribute('cx',x);$('dot').setAttribute('cy',top(x,t)+9);
+const lab=(e,a,b,h)=>{const lo=Math.max(0,a),w=b-lo;e.style.opacity=w>25?1:0;const c=(lo+b)/2+X;e.setAttribute('x',c);e.setAttribute('y',top(c,t)-h)};
+lab($('gt'),t-90/S,t-38/S,20);lab($('mt'),0,t-90/S,44);
+$('cap').textContent=q<.03?'1. 岩漿不夠，板塊拉開時岩石斷裂，形成斜斜的斷層。':q<.5?'2. 下盤沿斷層面往右上方滑出，原本在深處的輝長岩先露出來。':q<.8?'3. 同一條斷層繼續滑，地函也到達海床。它是固體，沒有熔化。':'4. 下盤少了上方重量而回彈，拱成圓頂，形成海洋核雜岩。';
+$('r').value=q*1000;$('b').textContent=on?'暫停':q>=1?'重播':'播放'}
+function step(n){if(!on)return;q=Math.min(1,q+Math.max(0,Math.min(100,n-last))/12000);last=n;if(q>=1)on=false;draw();if(on)requestAnimationFrame(step)}
+function play(){if(q>=1)q=0;on=true;last=performance.now();draw();requestAnimationFrame(step)}
+$('b').onclick=()=>{if(on){on=false;draw()}else play()};$('r').oninput=e=>{on=false;q=e.target.value/1000;draw()};
+draw();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+})();
+</script>
+</body></html>

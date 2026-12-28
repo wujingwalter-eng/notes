@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>快速擴張洋脊動畫</title><link rel="stylesheet" href="anim.css"><script src="anim.js"></script></head><body>
+<div style="color:var(--text-primary)"><svg viewBox="0 0 680 380" width="100%" role="img" aria-label="快速擴張洋脊動畫：岩漿不斷填補板塊拉開的空間"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<g class="c-green"><path id="m"/></g><g class="c-gray"><path id="g"/></g><g class="c-teal"><path id="k"/></g><g class="c-blue"><path id="l"/></g>
+<path id="dk" class="arr" fill="none"/><g class="c-green" id="fl"></g>
+<g class="c-amber"><path id="mu"/><text class="ts" x="340" y="232" text-anchor="middle">晶粥</text></g>
+<g class="c-red"><path id="er"/><rect id="di" x="337" width="6"/><ellipse id="am" cx="340" cy="168" rx="46" ry="7"/><circle id="dot" r="6"/></g>
+<path id="fg" class="arr" fill="none" style="stroke-width:2"/>
+<text class="th" x="20" y="30">板塊往左</text><line class="arr" x1="110" y1="42" x2="20" y2="42" marker-end="url(#ah)"/>
+<text class="th" x="604" y="30">板塊往右</text><line class="arr" x1="570" y1="42" x2="660" y2="42" marker-end="url(#ah)"/>
+<text id="nw" class="th" x="340" y="60" text-anchor="middle">新生成的地殼</text>
+<text class="ts" x="14" y="143">熔岩</text><text class="ts" x="14" y="172">岩脈</text><text class="ts" x="14" y="235">輝長岩</text><text class="ts" x="14" y="365">地函（固體，緩慢上湧）</text>
+<text class="ts" x="398" y="204">岩漿透鏡體 AML</text><line class="arr" x1="396" y1="198" x2="376" y2="175"/></svg>
+<div id="cap" style="min-height:3em;font-size:15px;line-height:1.5"></div>
+<div style="display:flex;gap:12px;align-items:center"><button id="b" style="min-width:72px;padding:6px 12px">播放</button><input id="r" type="range" min="0" max="1000" value="0" aria-label="動畫進度" style="flex:1"></div>
+<div style="font-size:13px;color:var(--text-secondary);margin-top:8px">紅＝熔體，紅點＝同一份岩漿，兩支直線＝動畫開始時位在中軸的海床，綠點＝地函流動。示意圖，未按比例。</div></div>
+<script>
+(function(){
+const $=i=>document.getElementById(i),A=340,TM=260,W=26,N=[600,1400,2400];
+let q=0,on=false,last=0;
+const top=x=>130-24*Math.exp(-Math.pow((x-A)/150,2));
+function band(a,b,x0,x1){let U=[],L=[];for(let x=x0;x<=x1;x+=4){U.push(x+' '+(top(x)+a).toFixed(1));L.push(x+' '+(b>900?375:top(x)+b).toFixed(1))}return 'M'+U.concat(L.reverse()).join('L')+'Z'}
+$('l').setAttribute('d',band(0,18,0,680));$('k').setAttribute('d',band(18,58,0,680));$('g').setAttribute('d',band(58,150,0,680));$('m').setAttribute('d',band(150,999,0,680));
+$('mu').setAttribute('d','M298 170L382 170L435 '+(top(435)+150)+'L245 '+(top(245)+150)+'Z');
+const F=[];N.forEach(c=>[-1,1].forEach(s=>[0,.33,.66].forEach(o=>{const e=document.createElementNS('http://www.w3.org/2000/svg','circle');e.setAttribute('r',4);$('fl').appendChild(e);F.push([e,c,s,o])})));
+function draw(){const t=q*TM,n=Math.min(t/W,9.999),f=q>=1?1:n%1;
+let d='';for(let u=t%W;u<340;u+=W)for(const s of[-1,1]){const x=A+s*u,y=top(x);d+='M'+x.toFixed(1)+' '+(y+18).toFixed(1)+'V'+(y+58).toFixed(1)}$('dk').setAttribute('d',d);
+const y0=106,h=Math.min(1,f/.35),y=164-(164-y0)*h,o=f<.5?1:Math.max(0,1-(f-.5)/.4);
+$('di').setAttribute('y',y);$('di').setAttribute('height',164-y);$('di').style.opacity=o;
+const w=f<.35?0:Math.min(1,(f-.35)/.2)*44;let p='M'+(A-w)+' '+top(A-w);for(let i=-10;i<=10;i++){const x=A+i*w/10;p+='L'+x+' '+(top(x)-5*(1-i*i/100))}for(let i=10;i>=-10;i--){const x=A+i*w/10;p+='L'+x+' '+(top(x)+4)}$('er').setAttribute('d',p+'Z');$('er').style.opacity=w?o:0;
+$('am').setAttribute('ry',f<.35?8-3*h:5+3*(f-.35)/.65);
+const u=Math.max(0,t-W*.35),r=Math.min(1,t/(W*.35)),x=A+u;$('dot').setAttribute('cx',x);$('dot').setAttribute('cy',r<1?164-(164-y0)*r:top(x)+5);
+$('fg').setAttribute('d',[-1,1].map(s=>{const x=A+s*t,y=top(x);return 'M'+x+' '+y+'V'+(y-28)}).join(''));$('nw').style.opacity=t>70?1:0;
+F.forEach(([e,c,s,o])=>{const v=(q*3+o)%1,h=88*Math.pow(8/88,v),x=c/h;e.setAttribute('cx',A+s*x);e.setAttribute('cy',282+h);e.style.opacity=Math.min(1,v*8,(1-v)*8)});
+$('cap').textContent=q<.035?'1. 板塊拉開，地函上湧而減壓熔融，熔體聚在中軸下方的 AML。':q<.1?'2. 岩漿沿裂縫往上，少部分噴到海床成為熔岩，留在裂縫裡的凝固成岩脈。':q<.5?'3. 板塊繼續拉開，新岩漿馬上補進來。先前的熔岩和岩脈被帶往兩側。':q<.85?'4. 岩漿供應充足，拉開的空間都被填滿，所以不需要大斷層。':'5. 結果：地殼三層完整、左右對稱，中軸是平緩的隆起。離中軸越遠，地殼越老。';
+$('r').value=q*1000;$('b').textContent=on?'暫停':q>=1?'重播':'播放'}
+function step(n){if(!on)return;q=Math.min(1,q+Math.max(0,Math.min(100,n-last))/20000);last=n;if(q>=1)on=false;draw();if(on)requestAnimationFrame(step)}
+function play(){if(q>=1)q=0;on=true;last=performance.now();draw();requestAnimationFrame(step)}
+$('b').onclick=()=>{if(on){on=false;draw()}else play()};$('r').oninput=e=>{on=false;q=e.target.value/1000;draw()};
+draw();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+})();
+</script>
+</body></html>
