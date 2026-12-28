@@ -185,6 +185,33 @@
               ]
             },
             {
+              "id": "ch15",
+              "name": "期末講義：岩石學 Petrol 變質岩",
+              "en": "Metamorphic petrology",
+              "decks": [
+                {
+                  "id": "petrology-15",
+                  "num": "15",
+                  "name": "變質岩：分類與演變",
+                  "en": "Metamorphic rocks: classification & evolution",
+                  "file": "notes/petrology/15.html",
+                  "pages": 17,
+                  "added": "2026-12-28",
+                  "tags": [
+                    "IUGS 命名",
+                    "成因網格",
+                    "AFM 投影",
+                    "擬斷面圖",
+                    "P-T-t 路徑",
+                    "溫壓計",
+                    "成對變質帶",
+                    "榴輝岩",
+                    "混合岩"
+                  ]
+                }
+              ]
+            },
+            {
               "id": "lab",
               "name": "實習：岩石學",
               "en": "Lab",
