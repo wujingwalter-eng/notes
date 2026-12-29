@@ -299,11 +299,11 @@ const navClosed=()=>new Set(store.get('navClosed')||[]);
 function side(cur){
   const nav=$('#side'); const shut=navClosed(); const top=nav.scrollTop;
   const op=k=>`data-k="${esc(k)}"${shut.has(k)?'':' open'}`;
-  const cTree=c=>`<details ${op('c:'+c.id)}><summary>${esc(c.name)} <span class="en" style="font-weight:400">${esc(c.en)}</span></summary>${c.chapters.map(ch=>`<details class="ch" ${op('ch:'+c.id+'/'+ch.id)}><summary>${esc(ch.name)}</summary>${ch.decks.map(d=>{return `<a class="dk${d.id===cur?' on':''}" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)}</span></a>`}).join('')}</details>`).join('')}</details>`;
+  const cTree=c=>`<details ${op('c:'+c.id)}><summary>${esc(c.name)}</summary>${c.chapters.map(ch=>`<details class="ch" ${op('ch:'+c.id+'/'+ch.id)}><summary>${esc(ch.name)}</summary>${ch.decks.map(d=>{return `<a class="dk${d.id===cur?' on':''}" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)}</span></a>`}).join('')}</details>`).join('')}</details>`;
   nav.innerHTML='<h4>學期 › 課程 › 章節 › 簡報</h4>'+cat.terms.map(t=>`<details class="term" ${op('t:'+(t.id||t.name))}><summary>${esc(t.name)}</summary>${t.courses.map(cTree).join('')}</details>`).join('');
   nav.scrollTop=top;
   if(!nav.dataset.bound){nav.dataset.bound='1';nav.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const z=navClosed();e.target.open?z.delete(k):z.add(k);store.set('navClosed',[...z])},true);}
-  $('#msel').innerHTML='<option value="">首頁：所有課程</option>'+cat.courses.map(c=>c.chapters.map(ch=>`<optgroup label="${esc((c.term?c.term.name+' / ':'')+c.name+' / '+ch.name)}">${ch.decks.map(d=>`<option value="${esc(d.id)}"${d.id===cur?' selected':''}>${esc(d.num+' '+d.name+' '+d.en)}</option>`).join('')}</optgroup>`).join('')).join('');
+  $('#msel').innerHTML='<option value="">首頁：所有課程</option>'+cat.courses.map(c=>c.chapters.map(ch=>`<optgroup label="${esc((c.term?c.term.name+' / ':'')+c.name+' / '+ch.name)}">${ch.decks.map(d=>`<option value="${esc(d.id)}"${d.id===cur?' selected':''}>${esc(d.num+' '+d.name)}</option>`).join('')}</optgroup>`).join('')).join('');
 }
 
 async function load(d){
@@ -338,7 +338,7 @@ function home(){
   const last=store.get('last');const ld=decks.find(d=>d.id===last);
   const hd=ld||decks[Math.floor(Math.random()*decks.length)];
   $('#main').innerHTML=`<section class="hero"><h1>今天要複習哪一份？</h1><p>${ld?'繼續上次的單元，先看一張觀念圖暖身：':'隨機抽一個單元的觀念圖暖身：'}</p><div id="hero-fig"></div><div class="cont"><button class="pri" id="go-last">${ld?'繼續上次':'看這個單元'}：${esc(hd.num+' '+hd.name)}</button></div></section>`+
-  cat.terms.map(t=>`<div class="term"><div class="tm">${esc(t.name)} <span class="en">${esc(t.en||'')}</span></div>`+t.courses.map(c=>`<section class="course"><h2>${esc(c.name)} <span class="en" style="font-size:15px">${esc(c.en)}</span></h2>${c.chapters.map(ch=>`<div class="ch">${esc(ch.name)}・${esc(ch.en)}</div>${ch.decks.map(d=>{return `<a class="deck" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)} ${esc(d.en)}<small>${esc(d.tags.join('・'))}</small></span></a>`}).join('')}`).join('')}</section>`).join('')+'</div>').join('')+
+  cat.terms.map(t=>`<div class="term"><div class="tm">${esc(t.name)}</div>`+t.courses.map(c=>`<section class="course"><h2>${esc(c.name)}</h2>${c.chapters.map(ch=>`<div class="ch">${esc(ch.name)}</div>${ch.decks.map(d=>{return `<a class="deck" href="#${esc(d.id)}"><b>${esc(d.num)}</b><span>${esc(d.name)}<small>${esc(d.tags.join('・'))}</small></span></a>`}).join('')}`).join('')}</section>`).join('')+'</div>').join('')+
   `<div class="howto"><b>之後怎麼新增？</b> 把新的講義 PDF 丟進專案，跟 Claude 說「幫我做 X.X 的筆記並加到網站」，就會出現在對應的學期、課程與章節底下。</div>`;
   $('#go-last').onclick=()=>location.hash=hd.id;
   heroFig(hd);
@@ -367,7 +367,7 @@ async function deck(d){
   side(d.id); store.set('last',d.id); root.classList.add('indeck');
   $('#main').innerHTML='<p>載入筆記中…</p>';
   let html; try{html=await load(d)}catch(e){$('#main').innerHTML='<p>這份筆記載入失敗，請重新整理。</p>';return}
-  $('#main').innerHTML=`<div class="crumb">${d.course.term?esc(d.course.term.name)+' › ':''}${esc(d.course.name)} › ${esc(d.chapter.name)}</div><div class="dhead"><h1>${esc(d.num)} ${esc(d.name)} <span style="color:var(--mute);font-weight:500">${esc(d.en)}</span></h1><button id="splitbtn" type="button" aria-pressed="false">對照簡報</button></div><nav class="toc" id="toc" aria-label="本頁段落"></nav><article id="art">${html}</article>`;
+  $('#main').innerHTML=`<div class="crumb">${d.course.term?esc(d.course.term.name)+' › ':''}${esc(d.course.name)} › ${esc(d.chapter.name)}</div><div class="dhead"><h1>${esc(d.num)} ${esc(d.name)}</h1><button id="splitbtn" type="button" aria-pressed="false">對照簡報</button></div><nav class="toc" id="toc" aria-label="本頁段落"></nav><article id="art">${html}</article>`;
   $('#toc').innerHTML=[...document.querySelectorAll('#art section')].map(s=>`<a href="#${esc(d.id)}" data-sec="${esc(s.id)}">${esc(s.querySelector('h2').textContent)}</a>`).join('');
   $('#toc').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.sec)?.scrollIntoView()};
   const q=$('#art #s-quiz');
