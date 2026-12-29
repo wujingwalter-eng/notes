@@ -1,0 +1,185 @@
+<section id="s-summary">
+<h2>一句話總結</h2>
+<p class="lead">把剖面或地圖<b>回復</b>到變形前的狀態，是構造解釋的重要一步。通常假設<b>長度、面積（或三維的體積）守恆</b>；如果能守恆地回復，剖面就是<b>平衡的</b>。方法有<b>剛性斷塊回復</b>、<b>等長度法</b>、<b>等面積法</b>、<b>曲滑褶皺回復</b>、用<b>簡單剪切</b>模擬韌性應變（垂直剪切、斜剪、三角剪切），還要考慮<b>壓密作用</b>；地圖上可以做<b>平面回復</b>，盆地可以做<b>回剝分析</b>。</p>
+<div class="keys">
+<div><b>平衡剖面</b><span>現況合理＋可以回復</span></div>
+<div><b>前提</b><span>平面應變、剖面平行主要位移方向</span></div>
+<div><b>滑脫面深度</b><span>D = A / (l<sub>0</sub> − l)</span></div>
+<div><b>初始孔隙率</b><span>砂岩約 40%、泥岩 65–70%</span></div>
+</div>
+<p class="pg">p.1</p>
+</section>
+
+<section id="s-concept">
+<h2>基本概念與定義</h2>
+<ul>
+<li><b>平衡</b>：調整地質解釋，使它<b>現況合理</b>，而且依某些變形假設可以<b>回復到變形前</b>。</li>
+<li><b>平衡剖面</b>：<b>可接受</b>（構造彼此之間、和構造環境都合理）而且<b>可回復</b>（retrodeformable）。</li>
+<li>回復後的狀態：<b>無重疊、無間隙、無斷層錯移、無彎曲層、無非水平層</b>。</li>
+<li>一個地質剖面在拿出可接受的回復版本之前，<b>不算證明平衡</b>。</li>
+<li>從未變形模型開始，變形到看起來像解釋剖面為止，叫<b>正演模擬 forward modeling</b>，不叫平衡。</li>
+<li>平衡的剖面<b>不一定正確</b>，但比無法平衡的剖面更可能正確。</li>
+</ul>
+<aside class="exam"><div class="exh">考古題 <small>點開看答題重點</small></div>
+<details class="ex"><summary><span class="yr">2025 第 1 題（必答）</span>平衡剖面與回復剖面的基本概念是什麼（5 分）？舉出以等長度、等面積、曲滑與地質力學回復為基礎的平衡剖面例子（5 分）。</summary><p><b>概念</b>：剖面在現況下合理，且依長度、面積或體積守恆的假設能回復到變形前；回復後無重疊、無間隙、無錯移、層水平而不彎曲。前提是<b>平面應變</b>、剖面<b>平行主要位移方向</b>。<b>例子</b>：① <b>等長度</b>：薄皮構造的褶皺逆衝帶（加拿大洛磯山、伊朗 Zagros），層長在變形前後相同；先定<b>固定線（pin line）</b>。② <b>等面積</b>：斷層擴展褶皺、鏟狀正斷層上的<b>滾動背斜</b>，面積 A = 面積 B，可求<b>滑脫面深度 D = A/(l<sub>0</sub>−l)</b>。③ <b>曲滑回復</b>：層長與層厚都守恆，把上盤每段轉直、移回和下盤地層對齊（斷坡褶皺）。④ <b>地質力學回復</b>：講義沒有專章；可答「以岩石力學性質（彈性、摩擦等）做數值回復，同時檢查應變與應力是否合理」，並舉講義的<b>簡單剪切</b>（垂直剪切、斜剪、三角剪切）作為處理韌性應變的模型。各畫一張變形前後的示意圖。</p></details>
+</aside>
+<p class="pg">p.2</p>
+</section>
+
+<section id="s-restore">
+<h2>剖面回復與剛性斷塊</h2>
+<ul>
+<li>剖面平衡通常需要<b>平面應變</b>，並且剖面要平行<b>主要位移方向</b>（講義問：什麼是平面應變？中間主應變軸 Y 方向沒有長度變化）。</li>
+<li><b>一維回復</b>（標記層原本水平）：線段沿斷層跡線移動，直到連成一條連續的層；比較變形前後就得到伸展量。</li>
+<li>兩種平衡：<b>等面積法</b> equal-area 與<b>等長度法</b> equal-line-length。</li>
+<li><b>等長度回復</b>：假設標記層回復到原本長度；伸長或縮短<b>只</b>經由可觀察的離散錯開或重疊。開始前<b>固定</b>（pin）其中一端作為參考點（固定線）。</li>
+</ul>
+<div class="two">
+<div class="card"><h3>層沒有彎曲</h3><p>骨牌模型中轉動的層，可以用<b>剛性轉動</b>加上<b>移除斷層位移</b>回復。</p></div>
+<div class="card"><h3>層被褶皺</h3><p>軟骨牌或純剪系統中彎曲的層，必須用<b>貫穿性（韌性）變形</b>回復，例如<b>垂直剪切</b>或<b>斜剪</b>。</p></div>
+</div>
+<p>變形後的線段是彎的：有韌性應變成分，剛體轉動回復不了。線長改變時，面積仍可能守恆，所以可用等面積法。</p>
+<p class="pg">p.3–5</p>
+</section>
+
+<section id="s-length">
+<h2>等長度法與等面積法</h2>
+<h3>等長度法</h3>
+<ul>
+<li>適合<b>薄皮構造</b>為主的<b>褶皺逆衝帶</b>（加拿大洛磯山）。</li>
+<li>伊朗 <b>Zagros</b> 褶皺逆衝帶：受一個<b>弱的滑脫層</b>控制，很適合等長度回復。</li>
+<li><b>彎曲層法 sinuous bed method</b>：量每個地層頂、底在斷層之間的長度，把回復剖面上的斷坡、斷坪長度和變形剖面配對，同時維持<b>層厚</b>（所以也守恆面積）。</li>
+</ul>
+<ol class="steps compact">
+<li>把上盤和下盤分開。</li>
+<li>辨認斷坡和斷坪的區段。</li>
+<li>把上盤褶皺的層恢復成褶皺前的長度，並把上、下盤的斷坡和斷坪配合在一起。</li>
+</ol>
+<h3>等面積法</h3>
+<ul>
+<li>褶皺時長度可能守恆；若長度改變，<b>面積</b>仍可能守恆，所以等面積法<b>更穩健、更通用</b>。</li>
+<li>例：<b>斷層擴展褶皺</b>（面積 A = 面積 B）、<b>鏟狀伸展斷層</b>上盤的<b>滾動背斜</b>（面積 C = 面積 D）。</li>
+<li>面積平衡可推<b>滑脫面深度</b>：已知伸展量，就能估計鏟狀斷層在多深的地方變平。</li>
+</ul>
+<figure class="fig sm"><svg class="sk" viewBox="0 0 520 200" role="img" aria-label="等面積法估計滑脫面深度草圖">
+<path d="M40 90 C80 40 120 30 160 50 C200 70 230 40 260 30 C290 22 300 50 310 70 L310 90 Z" fill="var(--crust)"/>
+<path d="M40 90 H310 V170 H40 Z" fill="var(--rock2)"/>
+<path d="M310 90 H380 V170 H310 Z" fill="var(--magma)" opacity=".55"/>
+<path d="M40 170 H460" fill="none" style="stroke:#d02b24;stroke-width:2px"/>
+<path d="M40 90 V170 M310 70 V170 M380 90 V170" fill="none"/>
+<text x="150" y="70" class="t">A</text>
+<text x="338" y="135" class="t">A</text>
+<text x="390" y="165" class="r">滑脫面</text>
+<path d="M310 188 H380" fill="none"/>
+<text x="322" y="200" class="s">l₀ − l</text>
+<path d="M22 90 V170" fill="none"/>
+<text x="4" y="135" class="s">D</text>
+<text x="120" y="130" class="s">縮短後的長度 l</text>
+<text x="400" y="110" class="r">D = A / (l₀ − l)</text>
+</svg><figcaption>鉛筆示意（依 Mitra and Namson, 1989 的概念）：縮短後被抬升的面積 A，等於原本長度差那一段（l₀ − l）乘上滑脫面深度 D。</figcaption></figure>
+<p>知道縮短量就能求滑脫面深度，反過來知道深度就能求縮短量。講義引用的例子：苗栗<b>錦水背斜</b>地下構造（陳采蔚論文）。</p>
+<p class="pg">p.6–9</p>
+</section>
+
+<section id="s-flex">
+<h2>曲滑褶皺回復法</h2>
+<ul>
+<li>保留<b>線長</b>和<b>層厚</b>讓回復變簡單。</li>
+<li><b>曲滑</b>褶皺只沿層面滑動，所以兩者都保留；<b>曲滑與曲剪</b>都保留層長和層厚，因此也保留面積。</li>
+<li>注意：如果內部應變是<b>剪切</b>，層長會改變；機制是曲滑或曲剪則不會。</li>
+<li>做法：把上盤每條線<b>分段轉直</b>，往左移，對上下盤的地層（斷坡褶皺）。</li>
+</ul>
+<p class="pg">p.10</p>
+</section>
+
+<section id="s-shear">
+<h2>用簡單剪切模擬韌性應變</h2>
+<ul>
+<li><b>分散的簡單剪切</b>：小尺度變形可以當成<b>韌性變形</b>處理，層的連續性保留。</li>
+<li>簡單剪切橫跨層作用時，會<b>轉動層、改變層長</b>，但<b>保留面積</b>。</li>
+<li><b>Chevron 作圖法</b>（石油公司）：最早以<b>垂直剪切</b>模擬鏟狀斷層上盤的等面積變形。</li>
+<li>鏟狀斷層上盤的四種情況：(a) 純平移；(b) <b>反向剪切</b>；(c) <b>垂直剪切</b>；(d) <b>同向剪切</b>。上盤幾何不同，而且剪切只影響上盤靠左的部分。</li>
+<li>變數是<b>剪應變</b>和剪切面的傾角（<b>剪切角</b>）。用上盤的小斷層判斷剪切角很困難。</li>
+<li><b>同向剪切</b>適用於斷層<b>往下變陡</b>（逐漸變陡的<b>反鏟狀斷層</b>，或突然變陡），以及上盤形成<b>向斜</b>的情況。</li>
+<li><span class="kw">三角剪切模式 trishear</span>：上盤向斜<b>往上變寬</b>時，三角剪切比同向剪切更實際。斷層尖端前方是一個三角形的剪切帶，速度向量在帶內漸變。Gullfaks 例子：三角剪切施加在緩傾正斷層上，往上擴展，形成上盤向斜，和傾角等值線資料相似。</li>
+<li><b>霧峰（Wufeng）地點</b>（Lee et al., 2004）：小型 pop-up 褶皺頂部平均垂直位移約 2.2 m、最大 2.5 m；用線平衡和面積平衡估算平均水平位移約 <b>4.8 m</b>。</li>
+</ul>
+<p class="pg">p.11–16</p>
+</section>
+
+<section id="s-compact">
+<h2>壓密作用</h2>
+<ul>
+<li>沉積物的<b>壓密</b>（垂直縮短）可以發生在構造變形期間或之後，讓剖面上看到的<b>面積變小</b>。</li>
+<li>斷層和褶皺若在淺處、埋藏與岩化之前變形，會受壓密影響。例：三角洲的<b>同沉積斷層（生長斷層）</b>：壓密往下增加，所以斷層<b>傾角往下變小</b>。</li>
+<li>知道<b>初始孔隙率 φ<sub>0</sub></b> 可以算出斷層每一點的原始傾角。φ<sub>0</sub>：<b>砂岩約 40%</b>，<b>泥岩 65–70%</b>。</li>
+<li><b>差異壓密</b>：淺層壓密比已壓密的深層多，原本直的斷層上段變緩，斷層略呈<b>反鏟狀</b>。砂泥互層中，泥層裡的斷層傾角比砂層裡低。</li>
+<li>斷層兩側的差異壓密：錯移大時，上盤的層比下盤壓密更多（下盤已壓密或是結晶岩），形成<b>壓密向斜</b>。</li>
+<li>大多數平衡軟體用各岩性的<b>壓密曲線</b>在回復時移除壓密效應。</li>
+</ul>
+<p class="pg">p.17–19</p>
+</section>
+
+<section id="s-map">
+<h2>平面回復與回剝分析</h2>
+<ul>
+<li><b>平面回復</b>：受伸展斷層影響的地層面在地圖上是一塊塊<b>分開</b>的斷塊；受收縮斷層影響則是<b>重疊</b>的斷塊。回復可以得到：位移場（相對最西邊的斷塊）、斷層滑移量、<b>繞垂直軸的轉動</b>（Gullfaks 的 Statfjord 層）。</li>
+<li><span class="kw">回剝分析 backstripping</span>：<b>均衡回復</b>，重點是盆地的<b>沉降史</b>。依序移除沉積層並平衡地殼均衡。</li>
+</ul>
+<ol class="steps compact">
+<li>移除水層，計算<b>撓曲均衡響應</b>。</li>
+<li>移除最年輕的地層單元。</li>
+<li>對剩下的地層<b>去壓密</b>。</li>
+<li>計算移除沉積物負載的撓曲均衡響應。</li>
+<li>依 β 和裂谷年齡加入<b>熱抬升</b>（β = s = 1 + e = l / l<sub>0</sub>）。</li>
+</ol>
+<p>講義最後的例子是台灣西部麓山帶的溯源剖面（龍後斷層、出礦坑斷層、馬頭山斷層與雙層構造、前緣逆衝、雙楔形體），示範剖面 → 回復 → 演化，並算出地層縮短量。</p>
+<p class="pg">p.20–24</p>
+</section>
+
+<section id="s-review">
+<h2>講義的問題</h2>
+<details class="q"><summary>剖面平衡要有意義，必須滿足哪兩個最基本的條件？</summary><p>平面應變（剖面外沒有物質進出），以及剖面平行主要位移（運輸）方向。</p></details>
+<details class="q"><summary>回復和正演模擬有什麼不同？</summary><p>回復是從現在的剖面往回推到變形前；正演是從未變形模型往前變形，直到看起來像解釋剖面。</p></details>
+<details class="q"><summary>回復中的韌性應變是什麼意思？</summary><p>斷層之間、斷塊內部連續的貫穿性變形（層彎曲、長度改變），無法用剛體轉動和移除斷距處理。</p></details>
+<details class="q"><summary>回復中最常用的韌性應變模型？</summary><p>簡單剪切：垂直剪切或斜剪（也有三角剪切）。</p></details>
+<details class="q"><summary>怎麼回復一個褶皺的層？</summary><p>曲滑回復（保留層長與層厚），或用垂直／斜剪切把層拉直（保留面積）。</p></details>
+<details class="q"><summary>平面回復能提供什麼資訊？</summary><p>位移場、各斷層的滑移量、斷塊繞垂直軸的轉動，並檢查地圖解釋是否合理。</p></details>
+<p class="pg">p.25</p>
+</section>
+
+<section id="s-terms">
+<h2>關鍵詞中英對照</h2>
+<div class="scroll"><table class="gloss">
+<thead><tr><th>English</th><th>中文</th><th>一句話</th></tr></thead>
+<tbody>
+<tr><td>Balanced cross-section</td><td>平衡剖面</td><td>可接受＋可回復</td></tr>
+<tr><td>Restoration</td><td>剖面回復</td><td>推回變形前</td></tr>
+<tr><td>Forward modeling</td><td>正演模擬</td><td>從未變形往前推</td></tr>
+<tr><td>Plane strain</td><td>平面應變</td><td>Y 方向不變</td></tr>
+<tr><td>Pin line</td><td>固定線</td><td>回復的參考點</td></tr>
+<tr><td>Constant length (equal-line-length)</td><td>等長度法</td><td>層長守恆</td></tr>
+<tr><td>Constant area (equal-area)</td><td>等面積法</td><td>面積守恆，較通用</td></tr>
+<tr><td>Sinuous bed method</td><td>彎曲層法</td><td>量頂底長度並保持層厚</td></tr>
+<tr><td>Depth to detachment</td><td>滑脫面深度</td><td>D = A/(l₀ − l)</td></tr>
+<tr><td>Flexural slip unfolding</td><td>曲滑褶皺回復</td><td>層長與層厚守恆</td></tr>
+<tr><td>Vertical / inclined shear</td><td>垂直／斜剪切</td><td>模擬韌性應變</td></tr>
+<tr><td>Synthetic / antithetic shear</td><td>同向／反向剪切</td><td>相對主斷層</td></tr>
+<tr><td>Trishear</td><td>三角剪切</td><td>斷層尖端前的三角帶</td></tr>
+<tr><td>Rollover anticline</td><td>滾動背斜</td><td>鏟狀正斷層上盤</td></tr>
+<tr><td>Growth fault</td><td>生長斷層</td><td>同沉積斷層</td></tr>
+<tr><td>Differential compaction</td><td>差異壓密</td><td>淺層壓得較多</td></tr>
+<tr><td>Compaction syncline</td><td>壓密向斜</td><td>上盤壓密較多</td></tr>
+<tr><td>Backstripping</td><td>回剝分析</td><td>均衡回復沉降史</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s-quiz">
+<h2>自我測驗</h2>
+<details class="q"><summary>一個背斜被抬升的面積是 6 km²，縮短量是 2 km，滑脫面多深？</summary><p>D = A/(l₀ − l) = 6/2 = 3 km。</p></details>
+<details class="q"><summary>回復後的剖面不應該出現哪些東西？</summary><p>重疊、間隙、斷層錯移、彎曲層、非水平層。</p></details>
+<details class="q"><summary>為什麼等面積法比等長度法更通用？</summary><p>褶皺時層長可能改變，但面積仍可能守恆。</p></details>
+<details class="q"><summary>簡單剪切保留什麼、改變什麼？</summary><p>保留面積；轉動層並改變層長。</p></details>
+<details class="q"><summary>砂泥互層中的斷層，壓密後在哪一層比較緩？為什麼？</summary><p>泥層；泥的初始孔隙率（65–70%）比砂（約 40%）高，壓密較多。</p></details>
+<details class="q"><summary>什麼時候用三角剪切而不用同向剪切？</summary><p>上盤向斜往上變寬時。</p></details>
+</section>
