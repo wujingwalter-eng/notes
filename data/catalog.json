@@ -456,6 +456,30 @@
           "en": "Structural Geology",
           "chapters": [
             {
+              "id": "review",
+              "name": "考前重點",
+              "en": "",
+              "decks": [
+                {
+                  "id": "tect-review",
+                  "num": "★",
+                  "name": "考前重點總整理（Ch11–21＋去年考題）",
+                  "en": "",
+                  "file": "notes/tect/review.html",
+                  "pages": 0,
+                  "added": "2026-12-29",
+                  "tags": [
+                    "必答題",
+                    "名詞解釋",
+                    "選答申論",
+                    "必記數字",
+                    "加分題",
+                    "易混淆"
+                  ]
+                }
+              ]
+            },
+            {
               "id": "lec",
               "name": "上課講義（Fossen）",
               "en": "Lectures",
