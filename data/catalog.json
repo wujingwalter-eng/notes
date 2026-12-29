@@ -449,6 +449,39 @@
               ]
             }
           ]
+        },
+        {
+          "id": "tectonics",
+          "name": "地球構造",
+          "en": "Structural Geology",
+          "chapters": [
+            {
+              "id": "lec",
+              "name": "上課講義（Fossen）",
+              "en": "Lectures",
+              "decks": [
+                {
+                  "id": "tect-11",
+                  "num": "11",
+                  "name": "微觀尺度的變形",
+                  "en": "Deformation at the microscale",
+                  "file": "notes/tect/11.html",
+                  "pages": 38,
+                  "added": "2026-12-29",
+                  "tags": [
+                    "溫度指標",
+                    "機械雙晶",
+                    "擴散潛變",
+                    "差排",
+                    "冪律潛變",
+                    "恢復",
+                    "再結晶",
+                    "古壓力計"
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }
