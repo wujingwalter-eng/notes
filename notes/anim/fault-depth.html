@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>斷層由淺到深的變形動畫</title><link rel="stylesheet" href="anim.css"><script src="anim.js"></script></head><body>
+<div style="color:var(--text-primary)"><svg viewBox="0 0 680 430" width="100%" role="img" aria-label="斷層從地表往下，由摩擦滑動變成塑性流動的動畫">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker>
+<clipPath id="reveal"><rect id="rv" x="0" y="0" width="330" height="60"/></clipPath>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" style="fill:var(--gr-s)"/><circle cx="5" cy="5" r=".8" style="fill:var(--gr-s)"/></pattern>
+</defs>
+<text class="th" x="20" y="24">強度（差應力 σd）</text><text class="ts" x="20" y="42">← 越左越強</text>
+<text class="th" x="200" y="24">斷層帶剖面</text>
+<g class="c-gray"><rect x="180" y="200" width="150" height="56" style="opacity:.55;stroke:none"/></g>
+<text class="ts" x="20" y="278" style="fill:var(--text-secondary)">↑ 灰帶＝過渡帶</text>
+<line x1="180" y1="60" x2="180" y2="396" class="arr"/>
+<g id="ticks"></g>
+<g clip-path="url(#reveal)">
+<path id="curve" fill="none" style="stroke:var(--r-s);stroke-width:2.5"/>
+<path id="upper" style="fill:url(#dots);stroke:var(--gr-s);stroke-width:1.2"/>
+<g id="lower" fill="none" style="stroke:var(--b-s);stroke-width:1.4"></g>
+</g>
+<line id="lvl" x1="20" x2="368" style="stroke:var(--text-danger);stroke-width:1.5;stroke-dasharray:6 4"/>
+<circle id="pt" r="5" style="fill:var(--r-s)"/>
+<g id="star" style="opacity:0"><path d="M300 200 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1Z" style="fill:var(--r-s)"/><text class="ts" x="318" y="214" style="fill:var(--text-danger)">大地震</text><text class="ts" x="318" y="230" style="fill:var(--text-danger)">常見震源</text></g>
+<g transform="translate(380 0)">
+<text class="th" x="0" y="24">現在的深度</text>
+<text id="dep" class="t" x="0" y="52" style="font-size:22px"></text>
+<text class="ts" x="0" y="84">變形方式</text><text id="mode" class="th" x="80" y="84"></text>
+<text class="ts" x="0" y="108">斷層岩</text><text id="rock" class="th" x="80" y="108"></text>
+<text class="ts" x="0" y="132">石英</text><text id="qz" class="th" x="80" y="132"></text>
+<text class="ts" x="0" y="156">長石</text><text id="fs" class="th" x="80" y="156"></text>
+<text class="ts" x="0" y="180">強度</text><text id="st" class="th" x="80" y="180"></text>
+<rect x="0" y="200" width="280" height="190" rx="8" style="fill:none;stroke:var(--text-secondary);stroke-dasharray:4 3"/>
+<text class="ts" x="10" y="220">放大看岩石裡的顆粒（剪切中）</text>
+<line x1="70" y1="238" x2="190" y2="238" class="arr" marker-end="url(#ah)"/><line x1="210" y1="378" x2="90" y2="378" class="arr" marker-end="url(#ah)"/>
+<g class="c-blue"><g id="qg"></g></g><g class="c-amber"><g id="fg"></g></g>
+<text class="ts" x="40" y="365">石英</text><text class="ts" x="180" y="365">長石</text>
+</g>
+</svg>
+<div id="cap" style="min-height:3em;font-size:15px;line-height:1.5"></div>
+<div style="display:flex;gap:12px;align-items:center"><button id="b" style="min-width:72px;padding:6px 12px">播放</button><input id="r" type="range" min="0" max="1000" value="0" aria-label="深度" style="flex:1"></div>
+<div style="font-size:13px;color:var(--text-secondary);margin-top:8px">依講義「Deformation processes linked with crustal fault model」，地溫梯度約 25 °C/km。點點＝碎裂的斷層岩，藍線＝糜稜岩的葉理。示意圖，未按比例；實際深度隨地溫梯度改變，溫度才是關鍵。</div></div>
+<script>
+(function(){
+const $=i=>document.getElementById(i),Y0=60,K=14,D=24,cx=255;
+const y=d=>Y0+d*K;
+const sig=d=>d<=11?170-12*d:170-132*Math.exp(-(d-11)/3.2);
+const ns='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+// ticks
+const tk=$('ticks');for(let d=0;d<=24;d+=2){el('line',{x1:176,x2:184,y1:y(d),y2:y(d),class:'arr'},tk);const t=el('text',{x:172,y:y(d)+4,class:'ts','text-anchor':'end'},tk);t.textContent=d}
+[[4,'100°C'],[12,'300°C'],[20,'500°C']].forEach(([d,s])=>{const t=el('text',{x:188,y:y(d)+4,class:'ts'},tk);t.textContent=s});
+const lt=el('text',{x:150,y:410,class:'ts'},tk);lt.textContent='深度 km';
+// strength curve
+let c='';for(let d=0;d<=D;d+=.2)c+=(d?'L':'M')+sig(d).toFixed(1)+' '+y(d).toFixed(1);$('curve').setAttribute('d',c);
+// fault zone: spindle 0-14 km, flaring lower part 14-24 km
+const wu=d=>4+26*Math.pow(Math.sin(Math.PI*Math.min(d,14)/14.6),0.9);
+let L='',R='';for(let d=0;d<=14;d+=.25){L+=(d?'L':'M')+(cx-wu(d)).toFixed(1)+' '+y(d).toFixed(1);R=' L'+(cx+wu(d)).toFixed(1)+' '+y(d).toFixed(1)+R}
+$('upper').setAttribute('d',L+R+'Z');
+const wl=d=>8+3.6*(d-14);const lw=$('lower');
+for(let i=-4;i<=4;i++){let p='';for(let d=13.6;d<=24;d+=.2){const w=wl(d),x=cx+i/4.4*w+Math.sin(d*2.2+i)*2.5;p+=(p?'L':'M')+x.toFixed(1)+' '+y(d).toFixed(1)}el('path',{d:p},lw)}
+// grains
+function grain(g,ox,oy,plastic,s,hard){g.innerHTML='';
+ if(!plastic){el(hard?'rect':'circle',hard?{x:ox-24,y:oy-18,width:48,height:36,rx:3}:{cx:ox,cy:oy,r:22},g);
+  const cr=el('path',{d:`M${ox-18} ${oy-14}L${ox+4} ${oy+2}L${ox-6} ${oy+18}M${ox+6} ${oy-18}L${ox+18} ${oy+10}`,fill:'none'},g);cr.style.strokeWidth='1.6';
+  if(s>0){const t=el('text',{x:ox,y:oy-28,class:'ts','text-anchor':'middle'},g);t.textContent='破裂'}
+ }else{const rx=22*s,ry=22/s;el('ellipse',{cx:ox,cy:oy,rx:rx,ry:ry,transform:`rotate(-22 ${ox} ${oy})`},g);
+  const t=el('text',{x:ox,y:oy-30,class:'ts','text-anchor':'middle'},g);t.textContent='拉長、再結晶'}}
+let q=0,on=false,last=0;
+function draw(){const d=q*D,yy=y(d);
+ $('rv').setAttribute('height',Math.max(0,yy-0));$('lvl').setAttribute('y1',yy);$('lvl').setAttribute('y2',yy);
+ $('pt').setAttribute('cx',sig(d));$('pt').setAttribute('cy',yy);
+ $('star').style.opacity=d>=10?1:0;
+ $('dep').textContent=d.toFixed(1)+' km，約 '+Math.round(Math.max(15,25*d))+' °C';
+ $('mode').textContent=d<10?'摩擦（破裂、滑動）':d<14?'脆塑性過渡':'塑性（晶體流動）';
+ $('rock').textContent=d<4?'斷層泥（非黏結）':d<10?'碎裂岩（黏結）':d<14?'碎裂岩或糜稜岩':'糜稜岩';
+ $('qz').textContent=d<12?'脆性：破裂':'塑性：會流動（≥ 300 °C）';
+ $('fs').textContent=d<18?(d<12?'脆性：破裂':'仍是脆性，留下殘斑'):'塑性：會流動（≈ 450–500 °C）';
+ $('st').textContent=d<9?'越深壓力越大 → 越強':d<13?'最強的地方':'越深越熱 → 越弱';
+ grain($('qg'),60,300,d>=12,1+Math.max(0,d-12)/7,false);grain($('fg'),200,300,d>=18,1+Math.max(0,d-18)/5,true);
+ $('cap').textContent=d<4?'1. 地表附近：斷層兩側沿一個面摩擦滑動，岩石被磨成鬆散的斷層泥。':
+  d<10?'2. 往下壓力變大，摩擦力和強度跟著增加；碎屑被壓實膠結成碎裂岩。':
+  d<12?'3. 約 10 km：強度最大，能累積最多應力又還會脆性破裂，所以大地震常從這裡開始。':
+  d<14?'4. 約 12 km、300 °C：石英開始塑性流動，破裂和流動同時存在，這是脆塑性過渡帶。':
+  d<18?'5. 14 km 以下變成塑性：變形分散到較寬的帶，形成糜稜岩的葉理；長石還硬，成為殘斑。':
+  '6. 約 18 km 以下、450–500 °C：長石也會流動，岩石越熱越軟，強度一路下降。';
+ $('r').value=q*1000;$('b').textContent=on?'暫停':q>=1?'重播':'播放'}
+function step(n){if(!on)return;q=Math.min(1,q+Math.max(0,Math.min(100,n-last))/16000);last=n;if(q>=1)on=false;draw();if(on)requestAnimationFrame(step)}
+function play(){if(q>=1)q=0;on=true;last=performance.now();draw();requestAnimationFrame(step)}
+$('b').onclick=()=>{if(on){on=false;draw()}else play()};$('r').oninput=e=>{on=false;q=e.target.value/1000;draw()};
+draw();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+})();
+</script>
+</body></html>
